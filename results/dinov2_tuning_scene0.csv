@@ -1,0 +1,5 @@
+config,memory,image_size,pooling,region_method,build_seconds,insitu_R1,insitu_R5,studio_R1,studio_R5
+pool224_both,frames + tiles,224,mean,pool,42,0.28,0.39,0.39,0.50
+pool448_both,frames + tiles,448,mean,pool,168,0.28,0.39,0.50,0.50
+frame224_cls,frames only,224,cls,-,59,0.50,0.56,0.28,0.44
+crop224_cls,frames + tiles,224,cls,crop,1418,0.89,1.00,0.89,0.94
