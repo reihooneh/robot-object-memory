@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "objmem"
+version = "0.1.0"
+description = "Where did the robot see the toolbox? Visual object memory and last-seen localisation from a recorded walk."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Reihaneh Rahmati" }]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "opencv-python>=4.8",
+    "scikit-learn>=1.3",
+    "scikit-image>=0.21",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+# Pretrained DINOv2 / OWLv2 models (downloaded automatically the first time)
+dino = ["torch>=2.1", "transformers>=4.40"]
+# Interactive demo page
+app = ["gradio>=4.0"]
+dev = ["pytest>=7"]
+all = ["torch>=2.1", "transformers>=4.40", "gradio>=4.0", "pytest>=7"]
+
+[project.scripts]
+objmem = "objmem.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["objmem*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
