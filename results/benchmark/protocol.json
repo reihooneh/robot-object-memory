@@ -1,0 +1,31 @@
+{
+  "tune_scenes": [
+    0
+  ],
+  "test_scenes": [
+    1,
+    2
+  ],
+  "params": {
+    "top_k": 5,
+    "rel_threshold": 0.85,
+    "min_score": 0.0,
+    "max_gap_s": 2.0,
+    "smooth": 1,
+    "query_views": [
+      "full",
+      "center"
+    ],
+    "center_frac": 0.6,
+    "verify": true,
+    "min_inliers": 12,
+    "rel_inliers": 0.0,
+    "shortlist": 40,
+    "loose_rel": 0.5,
+    "max_candidates": 200,
+    "verify_all": false,
+    "localise": true,
+    "loc_window_s": 1.5,
+    "loc_min_inliers": 6
+  }
+}
