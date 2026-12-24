@@ -1,0 +1,5 @@
+labs,setup,queries,found,objects per query: per frame,objects per query: per sighting,objects per query: object map,count correct (found),placement precision,placement recall,placement error m,change correct,status correct,current location correct,current location error m
+tune,depth + odometry heading,36,0.694,13.167,1.722,1.04,0.96,1.0,0.714,0.049,0.9,0.611,0.639,0.305
+tune,depth + video heading,36,0.694,13.167,1.722,1.04,0.96,1.0,0.714,0.34,0.9,0.611,0.639,0.65
+tune,no depth + odometry heading,36,0.694,13.167,1.722,1.0,1.0,0.769,0.476,0.226,0.9,0.472,0.5,1.449
+tune,no depth + video heading,36,0.694,13.167,1.722,1.12,0.88,0.368,0.333,0.652,0.909,0.333,0.306,1.287

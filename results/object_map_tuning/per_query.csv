@@ -1,0 +1,145 @@
+lab,role,setup,query,object,kind,per_frame_count,per_sighting_count,found,n_objects,count_ok,placements_pred,placements_true,tp,fp,fn,placement_err_m,change_ok,status_pred,status_true,status_ok,current_ok,current_err_m,ambiguous,lookalikes
+0,tune,depth + odometry heading,queries/toolbox_insitu_0.jpg,toolbox,insitu,14,3,1,2,0,2,2,2,0,0,0.024906687190774705,1.0,multiple,moved,0,1,0.044676436606953085,0,0
+0,tune,depth + video heading,queries/toolbox_insitu_0.jpg,toolbox,insitu,14,3,1,2,0,2,2,2,0,0,0.19813894795434248,1.0,multiple,moved,0,1,0.3817821628360354,0,0
+0,tune,no depth + odometry heading,queries/toolbox_insitu_0.jpg,toolbox,insitu,14,3,1,1,1,1,2,0,1,2,,,present,moved,0,0,4.12869617587916,0,0
+0,tune,no depth + video heading,queries/toolbox_insitu_0.jpg,toolbox,insitu,14,3,1,2,0,2,2,2,0,0,0.6726324634292535,1.0,multiple,moved,0,1,0.46191318810382126,0,0
+0,tune,depth + odometry heading,queries/toolbox_studio_0.jpg,toolbox,studio,5,2,1,1,1,1,2,1,0,1,0.036613229875965866,0.0,present,moved,0,0,5.032021738043129,0,0
+0,tune,depth + video heading,queries/toolbox_studio_0.jpg,toolbox,studio,5,2,1,1,1,1,2,1,0,1,0.00797189694844914,0.0,present,moved,0,0,5.0594916523776545,0,0
+0,tune,no depth + odometry heading,queries/toolbox_studio_0.jpg,toolbox,studio,5,2,1,1,1,1,2,1,0,1,0.28698979408976105,0.0,present,moved,0,0,4.873752960540727,0,0
+0,tune,no depth + video heading,queries/toolbox_studio_0.jpg,toolbox,studio,5,2,1,1,1,1,2,0,1,2,,,present,moved,0,0,4.430636092841721,0,0
+0,tune,depth + odometry heading,queries/toolbox_insitu_1.jpg,toolbox,insitu,11,3,1,1,1,2,2,2,0,0,0.0063888753224910395,1.0,moved,moved,1,1,0.006439296479725224,0,0
+0,tune,depth + video heading,queries/toolbox_insitu_1.jpg,toolbox,insitu,11,3,1,1,1,2,2,2,0,0,0.19887973968881906,1.0,moved,moved,1,1,0.34584809255111726,0,0
+0,tune,no depth + odometry heading,queries/toolbox_insitu_1.jpg,toolbox,insitu,11,3,1,1,1,1,2,0,1,2,,,present,moved,0,0,4.11784326912814,0,0
+0,tune,no depth + video heading,queries/toolbox_insitu_1.jpg,toolbox,insitu,11,3,1,1,1,2,2,1,1,1,0.44191728624628773,1.0,moved,moved,1,1,0.44191728624628773,0,0
+0,tune,depth + odometry heading,queries/toolbox_studio_1.jpg,toolbox,studio,9,3,1,1,1,2,2,2,0,0,0.03178300682873583,1.0,moved,moved,1,1,0.02360417161948681,0,0
+0,tune,depth + video heading,queries/toolbox_studio_1.jpg,toolbox,studio,9,3,1,1,1,2,2,2,0,0,0.1771333652792187,1.0,moved,moved,1,1,0.33226068284819876,0,0
+0,tune,no depth + odometry heading,queries/toolbox_studio_1.jpg,toolbox,studio,9,3,1,1,1,1,2,0,1,2,,,present,moved,0,0,4.169360940904291,0,0
+0,tune,no depth + video heading,queries/toolbox_studio_1.jpg,toolbox,studio,9,3,1,1,1,2,2,2,0,0,0.6907815167734007,1.0,moved,moved,1,1,0.4335936848840682,0,0
+0,tune,depth + odometry heading,queries/toolbox_insitu_2.jpg,toolbox,insitu,15,3,1,1,1,2,2,2,0,0,0.024695123709773587,1.0,moved,moved,1,1,0.03014371876823017,0,0
+0,tune,depth + video heading,queries/toolbox_insitu_2.jpg,toolbox,insitu,15,3,1,1,1,2,2,2,0,0,0.21144271301211615,1.0,moved,moved,1,1,0.3715986093762446,0,0
+0,tune,no depth + odometry heading,queries/toolbox_insitu_2.jpg,toolbox,insitu,15,3,1,1,1,1,2,0,1,2,,,present,moved,0,0,4.011138470120947,0,0
+0,tune,no depth + video heading,queries/toolbox_insitu_2.jpg,toolbox,insitu,15,3,1,1,1,2,2,2,0,0,0.6889584924951652,1.0,moved,moved,1,1,0.4565489130711332,0,0
+0,tune,depth + odometry heading,queries/toolbox_studio_2.jpg,toolbox,studio,8,3,1,1,1,2,2,2,0,0,0.013457346122664823,0.5,moved,moved,1,1,0.02360417161948681,1,0
+0,tune,depth + video heading,queries/toolbox_studio_2.jpg,toolbox,studio,8,3,1,1,1,2,2,2,0,0,0.19391338835772506,0.5,moved,moved,1,1,0.33226068284819876,1,0
+0,tune,no depth + odometry heading,queries/toolbox_studio_2.jpg,toolbox,studio,8,3,1,1,1,1,2,0,1,2,,,present,moved,0,0,4.2733033782641,0,0
+0,tune,no depth + video heading,queries/toolbox_studio_2.jpg,toolbox,studio,8,3,1,1,1,2,2,1,1,1,0.4335936848840682,1.0,moved,moved,1,1,0.4335936848840682,1,0
+0,tune,depth + odometry heading,queries/red_bin_insitu_0.jpg,red_bin,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + video heading,queries/red_bin_insitu_0.jpg,red_bin,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + odometry heading,queries/red_bin_insitu_0.jpg,red_bin,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + video heading,queries/red_bin_insitu_0.jpg,red_bin,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + odometry heading,queries/red_bin_studio_0.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + video heading,queries/red_bin_studio_0.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + odometry heading,queries/red_bin_studio_0.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + video heading,queries/red_bin_studio_0.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + odometry heading,queries/red_bin_insitu_1.jpg,red_bin,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + video heading,queries/red_bin_insitu_1.jpg,red_bin,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + odometry heading,queries/red_bin_insitu_1.jpg,red_bin,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + video heading,queries/red_bin_insitu_1.jpg,red_bin,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + odometry heading,queries/red_bin_studio_1.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + video heading,queries/red_bin_studio_1.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + odometry heading,queries/red_bin_studio_1.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + video heading,queries/red_bin_studio_1.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + odometry heading,queries/red_bin_insitu_2.jpg,red_bin,insitu,1,1,1,1,1,1,1,1,0,0,0.20437245765236856,1.0,present,present,1,1,0.20437245765236856,0,0
+0,tune,depth + video heading,queries/red_bin_insitu_2.jpg,red_bin,insitu,1,1,1,1,1,1,1,1,0,0,0.5607024400709136,1.0,present,present,1,1,0.5607024400709136,0,0
+0,tune,no depth + odometry heading,queries/red_bin_insitu_2.jpg,red_bin,insitu,1,1,1,1,1,1,1,1,0,0,0.28355883873921783,1.0,present,present,1,1,0.28355883873921783,0,0
+0,tune,no depth + video heading,queries/red_bin_insitu_2.jpg,red_bin,insitu,1,1,1,1,1,1,1,1,0,0,0.5776910177924486,1.0,present,present,1,1,0.5776910177924486,0,0
+0,tune,depth + odometry heading,queries/red_bin_studio_2.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + video heading,queries/red_bin_studio_2.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + odometry heading,queries/red_bin_studio_2.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + video heading,queries/red_bin_studio_2.jpg,red_bin,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + odometry heading,queries/coffee_insitu_0.jpg,coffee,insitu,27,2,1,1,1,1,1,1,0,0,0.09365784854298823,1.0,removed,removed,1,1,,0,0
+0,tune,depth + video heading,queries/coffee_insitu_0.jpg,coffee,insitu,27,2,1,1,1,1,1,1,0,0,0.3500873186938611,1.0,removed,removed,1,1,,0,0
+0,tune,no depth + odometry heading,queries/coffee_insitu_0.jpg,coffee,insitu,27,2,1,1,1,1,1,1,0,0,0.16040749376768354,1.0,removed,removed,1,1,,0,0
+0,tune,no depth + video heading,queries/coffee_insitu_0.jpg,coffee,insitu,27,2,1,1,1,1,1,1,0,0,0.8053489764700975,1.0,removed,removed,1,1,,0,1
+0,tune,depth + odometry heading,queries/coffee_studio_0.jpg,coffee,studio,7,1,1,1,1,1,1,1,0,0,0.006920926105769074,0.0,present,removed,0,0,,0,0
+0,tune,depth + video heading,queries/coffee_studio_0.jpg,coffee,studio,7,1,1,1,1,1,1,1,0,0,0.5310976353490137,0.0,present,removed,0,0,,0,0
+0,tune,no depth + odometry heading,queries/coffee_studio_0.jpg,coffee,studio,7,1,1,1,1,1,1,1,0,0,0.48237314932816494,0.0,present,removed,0,0,,0,0
+0,tune,no depth + video heading,queries/coffee_studio_0.jpg,coffee,studio,7,1,1,1,1,1,1,1,0,0,0.8673372131410382,0.0,present,removed,0,0,,0,0
+0,tune,depth + odometry heading,queries/coffee_insitu_1.jpg,coffee,insitu,25,2,1,1,1,1,1,1,0,0,0.13643759969361663,1.0,removed,removed,1,1,,0,0
+0,tune,depth + video heading,queries/coffee_insitu_1.jpg,coffee,insitu,25,2,1,1,1,1,1,1,0,0,0.09033869610462242,1.0,removed,removed,1,1,,0,0
+0,tune,no depth + odometry heading,queries/coffee_insitu_1.jpg,coffee,insitu,25,2,1,1,1,1,1,1,0,0,0.11891548515463769,1.0,removed,removed,1,1,,0,0
+0,tune,no depth + video heading,queries/coffee_insitu_1.jpg,coffee,insitu,25,2,1,1,1,1,1,1,0,0,0.9046369058121045,1.0,removed,removed,1,1,,0,1
+0,tune,depth + odometry heading,queries/coffee_studio_1.jpg,coffee,studio,9,1,1,1,1,1,1,1,0,0,0.045189054634634365,1.0,removed,removed,1,1,,0,0
+0,tune,depth + video heading,queries/coffee_studio_1.jpg,coffee,studio,9,1,1,1,1,1,1,1,0,0,0.4050046738357057,1.0,removed,removed,1,1,,0,0
+0,tune,no depth + odometry heading,queries/coffee_studio_1.jpg,coffee,studio,9,1,1,1,1,1,1,1,0,0,0.5064993924366955,1.0,removed,removed,1,1,,0,0
+0,tune,no depth + video heading,queries/coffee_studio_1.jpg,coffee,studio,9,1,1,1,1,1,1,0,1,1,,,present,removed,0,0,,0,0
+0,tune,depth + odometry heading,queries/coffee_insitu_2.jpg,coffee,insitu,15,2,1,1,1,1,1,1,0,0,0.10339459315588045,1.0,removed,removed,1,1,,0,0
+0,tune,depth + video heading,queries/coffee_insitu_2.jpg,coffee,insitu,15,2,1,1,1,1,1,1,0,0,0.261674677954765,1.0,removed,removed,1,1,,0,0
+0,tune,no depth + odometry heading,queries/coffee_insitu_2.jpg,coffee,insitu,15,2,1,1,1,1,1,1,0,0,0.16917222295476597,1.0,removed,removed,1,1,,0,0
+0,tune,no depth + video heading,queries/coffee_insitu_2.jpg,coffee,insitu,15,2,1,1,1,1,1,0,1,1,,,removed,removed,1,1,,0,0
+0,tune,depth + odometry heading,queries/coffee_studio_2.jpg,coffee,studio,7,1,1,1,1,1,1,1,0,0,0.052375098675701046,1.0,removed,removed,1,1,,0,0
+0,tune,depth + video heading,queries/coffee_studio_2.jpg,coffee,studio,7,1,1,1,1,1,1,1,0,0,0.3473214131807689,1.0,removed,removed,1,1,,0,0
+0,tune,no depth + odometry heading,queries/coffee_studio_2.jpg,coffee,studio,7,1,1,1,1,1,1,1,0,0,0.8228232464944115,1.0,removed,removed,1,1,,0,0
+0,tune,no depth + video heading,queries/coffee_studio_2.jpg,coffee,studio,7,1,1,1,1,1,1,0,1,1,,,present,removed,0,0,,0,0
+0,tune,depth + odometry heading,queries/cat_insitu_0.jpg,cat,insitu,42,3,1,1,1,1,1,1,0,0,0.02914730014195975,1.0,present,present,1,1,0.02914730014195975,0,0
+0,tune,depth + video heading,queries/cat_insitu_0.jpg,cat,insitu,42,3,1,1,1,1,1,1,0,0,0.4606113032061501,1.0,present,present,1,1,0.4606113032061501,0,0
+0,tune,no depth + odometry heading,queries/cat_insitu_0.jpg,cat,insitu,42,3,1,1,1,1,1,1,0,0,0.17363069528816233,1.0,present,present,1,1,0.17363069528816233,0,0
+0,tune,no depth + video heading,queries/cat_insitu_0.jpg,cat,insitu,42,3,1,2,0,2,1,0,2,1,,,multiple,present,0,0,2.6396999042850746,0,0
+0,tune,depth + odometry heading,queries/cat_studio_0.jpg,cat,studio,40,3,1,1,1,1,1,1,0,0,0.017913977501308048,1.0,present,present,1,1,0.017913977501308048,0,0
+0,tune,depth + video heading,queries/cat_studio_0.jpg,cat,studio,40,3,1,1,1,1,1,1,0,0,0.46793238693283934,1.0,present,present,1,1,0.46793238693283934,0,0
+0,tune,no depth + odometry heading,queries/cat_studio_0.jpg,cat,studio,40,3,1,1,1,1,1,1,0,0,0.23620830397455625,1.0,present,present,1,1,0.23620830397455625,0,0
+0,tune,no depth + video heading,queries/cat_studio_0.jpg,cat,studio,40,3,1,1,1,2,1,0,2,1,,,moved,present,0,0,1.2780101486881592,1,0
+0,tune,depth + odometry heading,queries/cat_insitu_1.jpg,cat,insitu,27,3,1,1,1,1,1,1,0,0,0.05525347827977816,1.0,present,present,1,1,0.05525347827977816,0,0
+0,tune,depth + video heading,queries/cat_insitu_1.jpg,cat,insitu,27,3,1,1,1,1,1,1,0,0,0.606643220064724,1.0,present,present,1,1,0.606643220064724,0,0
+0,tune,no depth + odometry heading,queries/cat_insitu_1.jpg,cat,insitu,27,3,1,1,1,1,1,1,0,0,0.13387430077502271,1.0,present,present,1,1,0.13387430077502271,0,0
+0,tune,no depth + video heading,queries/cat_insitu_1.jpg,cat,insitu,27,3,1,1,1,2,1,0,2,1,,,moved,present,0,0,1.2962400680220347,1,0
+0,tune,depth + odometry heading,queries/cat_studio_1.jpg,cat,studio,23,3,1,1,1,1,1,1,0,0,0.06802672942306602,1.0,present,present,1,1,0.06802672942306602,0,0
+0,tune,depth + video heading,queries/cat_studio_1.jpg,cat,studio,23,3,1,1,1,1,1,1,0,0,0.5705571893845346,1.0,present,present,1,1,0.5705571893845346,0,0
+0,tune,no depth + odometry heading,queries/cat_studio_1.jpg,cat,studio,23,3,1,1,1,1,1,1,0,0,0.09628058203587732,1.0,present,present,1,1,0.09628058203587732,0,0
+0,tune,no depth + video heading,queries/cat_studio_1.jpg,cat,studio,23,3,1,1,1,2,1,0,2,1,,,moved,present,0,0,1.2971385961150874,1,0
+0,tune,depth + odometry heading,queries/cat_insitu_2.jpg,cat,insitu,44,3,1,1,1,1,1,1,0,0,0.024748584448991418,1.0,present,present,1,1,0.024748584448991418,0,0
+0,tune,depth + video heading,queries/cat_insitu_2.jpg,cat,insitu,44,3,1,1,1,1,1,1,0,0,0.4166750945688252,1.0,present,present,1,1,0.4166750945688252,0,0
+0,tune,no depth + odometry heading,queries/cat_insitu_2.jpg,cat,insitu,44,3,1,1,1,1,1,1,0,0,0.2135621365819939,1.0,present,present,1,1,0.2135621365819939,0,0
+0,tune,no depth + video heading,queries/cat_insitu_2.jpg,cat,insitu,44,3,1,1,1,1,1,0,1,1,,,present,present,1,0,2.073094386641194,0,1
+0,tune,depth + odometry heading,queries/cat_studio_2.jpg,cat,studio,41,3,1,1,1,1,1,1,0,0,0.032919454546058775,1.0,present,present,1,1,0.032919454546058775,0,0
+0,tune,depth + video heading,queries/cat_studio_2.jpg,cat,studio,41,3,1,1,1,1,1,1,0,0,0.4696059665865039,1.0,present,present,1,1,0.4696059665865039,0,0
+0,tune,no depth + odometry heading,queries/cat_studio_2.jpg,cat,studio,41,3,1,1,1,1,1,1,0,0,0.21124517231663478,1.0,present,present,1,1,0.21124517231663478,0,0
+0,tune,no depth + video heading,queries/cat_studio_2.jpg,cat,studio,41,3,1,2,0,2,1,0,2,1,,,multiple,present,0,0,1.8996052922926765,0,0
+0,tune,depth + odometry heading,queries/rocket_insitu_0.jpg,rocket,insitu,19,3,1,1,1,1,1,1,0,0,0.008156333747755325,1.0,present,present,1,1,0.008156333747755325,0,0
+0,tune,depth + video heading,queries/rocket_insitu_0.jpg,rocket,insitu,19,3,1,1,1,1,1,1,0,0,0.3213894384649015,1.0,present,present,1,1,0.3213894384649015,0,0
+0,tune,no depth + odometry heading,queries/rocket_insitu_0.jpg,rocket,insitu,19,3,1,1,1,1,1,1,0,0,0.15608649395138224,1.0,present,present,1,1,0.15608649395138224,0,0
+0,tune,no depth + video heading,queries/rocket_insitu_0.jpg,rocket,insitu,19,3,1,1,1,1,1,0,1,1,,,present,present,1,0,1.3068596391423752,0,0
+0,tune,depth + odometry heading,queries/rocket_studio_0.jpg,rocket,studio,8,2,1,1,1,1,1,1,0,0,0.11483114291534388,1.0,present,present,1,1,0.11483114291534388,0,0
+0,tune,depth + video heading,queries/rocket_studio_0.jpg,rocket,studio,8,2,1,1,1,1,1,1,0,0,0.21032608764293748,1.0,present,present,1,1,0.21032608764293748,0,0
+0,tune,no depth + odometry heading,queries/rocket_studio_0.jpg,rocket,studio,8,2,1,1,1,1,1,1,0,0,0.176694180040893,1.0,present,present,1,1,0.176694180040893,0,0
+0,tune,no depth + video heading,queries/rocket_studio_0.jpg,rocket,studio,8,2,1,1,1,2,1,0,2,1,,,moved,present,0,0,1.5012193087724386,0,0
+0,tune,depth + odometry heading,queries/rocket_insitu_1.jpg,rocket,insitu,28,4,1,1,1,1,1,1,0,0,0.043757436693331556,1.0,present,present,1,1,0.043757436693331556,0,0
+0,tune,depth + video heading,queries/rocket_insitu_1.jpg,rocket,insitu,28,4,1,1,1,1,1,1,0,0,0.2644696036923543,1.0,present,present,1,1,0.2644696036923543,0,0
+0,tune,no depth + odometry heading,queries/rocket_insitu_1.jpg,rocket,insitu,28,4,1,1,1,1,1,1,0,0,0.06320449494171351,1.0,present,present,1,1,0.06320449494171351,0,0
+0,tune,no depth + video heading,queries/rocket_insitu_1.jpg,rocket,insitu,28,4,1,1,1,1,1,0,1,1,,,present,present,1,0,1.7336635829086415,0,0
+0,tune,depth + odometry heading,queries/rocket_studio_1.jpg,rocket,studio,6,2,1,1,1,1,1,1,0,0,0.011712233808729225,1.0,present,present,1,1,0.011712233808729225,0,0
+0,tune,depth + video heading,queries/rocket_studio_1.jpg,rocket,studio,6,2,1,1,1,1,1,1,0,0,0.47772389190710285,1.0,present,present,1,1,0.47772389190710285,0,0
+0,tune,no depth + odometry heading,queries/rocket_studio_1.jpg,rocket,studio,6,2,1,1,1,1,1,1,0,0,0.11716889295632302,1.0,present,present,1,1,0.11716889295632302,0,0
+0,tune,no depth + video heading,queries/rocket_studio_1.jpg,rocket,studio,6,2,1,1,1,1,1,1,0,0,0.45190770363476385,1.0,present,present,1,1,0.45190770363476385,0,0
+0,tune,depth + odometry heading,queries/rocket_insitu_2.jpg,rocket,insitu,33,4,1,1,1,1,1,1,0,0,0.014798960098674752,1.0,present,present,1,1,0.014798960098674752,0,0
+0,tune,depth + video heading,queries/rocket_insitu_2.jpg,rocket,insitu,33,4,1,1,1,1,1,1,0,0,0.30284333024994364,1.0,present,present,1,1,0.30284333024994364,0,0
+0,tune,no depth + odometry heading,queries/rocket_insitu_2.jpg,rocket,insitu,33,4,1,1,1,1,1,1,0,0,0.06960813256435344,1.0,present,present,1,1,0.06960813256435344,0,0
+0,tune,no depth + video heading,queries/rocket_insitu_2.jpg,rocket,insitu,33,4,1,1,1,2,1,1,1,0,0.6373141787272049,1.0,moved,present,0,1,0.6373141787272049,1,0
+0,tune,depth + odometry heading,queries/rocket_studio_2.jpg,rocket,studio,10,2,1,1,1,1,1,1,0,0,0.011860902205813977,1.0,present,present,1,1,0.011860902205813977,0,0
+0,tune,depth + video heading,queries/rocket_studio_2.jpg,rocket,studio,10,2,1,1,1,1,1,1,0,0,0.38919342449125727,1.0,present,present,1,1,0.38919342449125727,0,0
+0,tune,no depth + odometry heading,queries/rocket_studio_2.jpg,rocket,studio,10,2,1,1,1,2,1,1,1,0,0.03412837213322756,1.0,moved,present,0,1,0.03412837213322756,1,0
+0,tune,no depth + video heading,queries/rocket_studio_2.jpg,rocket,studio,10,2,1,1,1,2,1,0,2,1,,,moved,present,0,0,1.1016259624042901,1,0
+0,tune,depth + odometry heading,queries/colorwheel_insitu_0.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + video heading,queries/colorwheel_insitu_0.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + odometry heading,queries/colorwheel_insitu_0.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + video heading,queries/colorwheel_insitu_0.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + odometry heading,queries/colorwheel_studio_0.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + video heading,queries/colorwheel_studio_0.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + odometry heading,queries/colorwheel_studio_0.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + video heading,queries/colorwheel_studio_0.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + odometry heading,queries/colorwheel_insitu_1.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + video heading,queries/colorwheel_insitu_1.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + odometry heading,queries/colorwheel_insitu_1.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + video heading,queries/colorwheel_insitu_1.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + odometry heading,queries/colorwheel_studio_1.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + video heading,queries/colorwheel_studio_1.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + odometry heading,queries/colorwheel_studio_1.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + video heading,queries/colorwheel_studio_1.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + odometry heading,queries/colorwheel_insitu_2.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + video heading,queries/colorwheel_insitu_2.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + odometry heading,queries/colorwheel_insitu_2.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + video heading,queries/colorwheel_insitu_2.jpg,colorwheel,insitu,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + odometry heading,queries/colorwheel_studio_2.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,depth + video heading,queries/colorwheel_studio_2.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + odometry heading,queries/colorwheel_studio_2.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0
+0,tune,no depth + video heading,queries/colorwheel_studio_2.jpg,colorwheel,studio,0,0,0,0,0,0,1,0,0,1,,,not_found,present,0,0,,0,0

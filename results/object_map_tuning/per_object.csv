@@ -1,0 +1,7 @@
+object,true status,queries,found,objects per query: per frame,objects per query: per sighting,objects per query: object map,count correct (found),placement precision,placement recall,placement error m,change correct,status correct,current location correct,current location error m
+toolbox,moved,6,1.0,10.333,2.833,1.167,0.833,1.0,0.917,0.165,0.75,0.667,0.833,1.137
+red_bin,present,6,0.167,0.167,0.167,1.0,1.0,1.0,0.167,0.561,1.0,0.167,0.167,0.561
+coffee,removed,6,1.0,15.0,1.5,1.0,1.0,1.0,1.0,0.331,0.833,0.833,0.833,
+cat,present,6,1.0,36.167,3.0,1.0,1.0,1.0,1.0,0.499,1.0,1.0,1.0,0.499
+rocket,present,6,1.0,17.333,2.833,1.0,1.0,1.0,1.0,0.328,1.0,1.0,1.0,0.328
+colorwheel,present,6,0.0,0.0,0.0,,,0.0,0.0,,,0.0,0.0,
