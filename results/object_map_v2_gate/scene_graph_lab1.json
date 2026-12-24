@@ -1,0 +1,573 @@
+{
+ "directed": false,
+ "nodes": [
+  {
+   "id": "place:0",
+   "layer": "place",
+   "x": 1.5,
+   "y": 1.4,
+   "first_t": 0.0,
+   "last_t": 75.0,
+   "visits": 3
+  },
+  {
+   "id": "place:1",
+   "layer": "place",
+   "x": 2.55,
+   "y": 1.4,
+   "first_t": 1.75,
+   "last_t": 40.0,
+   "visits": 2
+  },
+  {
+   "id": "place:2",
+   "layer": "place",
+   "x": 3.6,
+   "y": 1.4,
+   "first_t": 3.5,
+   "last_t": 41.75,
+   "visits": 2
+  },
+  {
+   "id": "place:3",
+   "layer": "place",
+   "x": 4.65,
+   "y": 1.4,
+   "first_t": 5.25,
+   "last_t": 43.5,
+   "visits": 2
+  },
+  {
+   "id": "place:4",
+   "layer": "place",
+   "x": 5.7,
+   "y": 1.4,
+   "first_t": 7.0,
+   "last_t": 45.25,
+   "visits": 2
+  },
+  {
+   "id": "place:5",
+   "layer": "place",
+   "x": 6.75,
+   "y": 1.4,
+   "first_t": 8.75,
+   "last_t": 47.0,
+   "visits": 2
+  },
+  {
+   "id": "place:6",
+   "layer": "place",
+   "x": 7.751,
+   "y": 1.45,
+   "first_t": 10.5,
+   "last_t": 49.25,
+   "visits": 2
+  },
+  {
+   "id": "place:7",
+   "layer": "place",
+   "x": 8.519,
+   "y": 2.2,
+   "first_t": 13.0,
+   "last_t": 51.25,
+   "visits": 2
+  },
+  {
+   "id": "place:8",
+   "layer": "place",
+   "x": 8.544,
+   "y": 3.25,
+   "first_t": 14.75,
+   "last_t": 53.0,
+   "visits": 2
+  },
+  {
+   "id": "place:9",
+   "layer": "place",
+   "x": 8.569,
+   "y": 4.299,
+   "first_t": 16.5,
+   "last_t": 54.75,
+   "visits": 2
+  },
+  {
+   "id": "place:10",
+   "layer": "place",
+   "x": 8.393,
+   "y": 5.299,
+   "first_t": 18.5,
+   "last_t": 57.25,
+   "visits": 2
+  },
+  {
+   "id": "place:11",
+   "layer": "place",
+   "x": 7.351,
+   "y": 5.6,
+   "first_t": 20.75,
+   "last_t": 59.0,
+   "visits": 2
+  },
+  {
+   "id": "place:12",
+   "layer": "place",
+   "x": 6.301,
+   "y": 5.6,
+   "first_t": 22.5,
+   "last_t": 60.75,
+   "visits": 2
+  },
+  {
+   "id": "place:13",
+   "layer": "place",
+   "x": 5.251,
+   "y": 5.6,
+   "first_t": 24.25,
+   "last_t": 62.5,
+   "visits": 2
+  },
+  {
+   "id": "place:14",
+   "layer": "place",
+   "x": 4.201,
+   "y": 5.6,
+   "first_t": 26.0,
+   "last_t": 64.25,
+   "visits": 2
+  },
+  {
+   "id": "place:15",
+   "layer": "place",
+   "x": 3.151,
+   "y": 5.6,
+   "first_t": 27.75,
+   "last_t": 66.0,
+   "visits": 2
+  },
+  {
+   "id": "place:16",
+   "layer": "place",
+   "x": 2.101,
+   "y": 5.6,
+   "first_t": 29.5,
+   "last_t": 68.25,
+   "visits": 2
+  },
+  {
+   "id": "place:17",
+   "layer": "place",
+   "x": 1.5,
+   "y": 4.701,
+   "first_t": 32.0,
+   "last_t": 70.25,
+   "visits": 2
+  },
+  {
+   "id": "place:18",
+   "layer": "place",
+   "x": 1.5,
+   "y": 3.651,
+   "first_t": 33.75,
+   "last_t": 72.0,
+   "visits": 2
+  },
+  {
+   "id": "place:19",
+   "layer": "place",
+   "x": 1.5,
+   "y": 2.601,
+   "first_t": 35.5,
+   "last_t": 74.0,
+   "visits": 2
+  },
+  {
+   "id": "object:toolbox",
+   "layer": "object",
+   "name": "toolbox",
+   "status": "moved",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": {
+    "id": 1,
+    "x": 5.21,
+    "y": 4.799,
+    "method": "depth",
+    "first_seen_t": 59.0,
+    "last_seen_t": 59.25,
+    "frames": 2,
+    "tracks": 1,
+    "best_inliers": 22,
+    "vacated_at_t": null,
+    "empty_views": 0,
+    "looks": 15,
+    "hit_rate": 0.118,
+    "p_miss": 1.0,
+    "size_m": 0.51,
+    "lookalike": false
+   },
+   "placements": [
+    {
+     "id": 0,
+     "x": 2.835,
+     "y": -0.082,
+     "method": "depth",
+     "first_seen_t": 35.0,
+     "last_seen_t": 36.0,
+     "frames": 5,
+     "tracks": 1,
+     "best_inliers": 19,
+     "vacated_at_t": 36.25,
+     "empty_views": 16,
+     "looks": 4,
+     "hit_rate": 0.833,
+     "p_miss": 0.000129,
+     "size_m": 0.35,
+     "lookalike": false
+    },
+    {
+     "id": 1,
+     "x": 5.21,
+     "y": 4.799,
+     "method": "depth",
+     "first_seen_t": 59.0,
+     "last_seen_t": 59.25,
+     "frames": 2,
+     "tracks": 1,
+     "best_inliers": 22,
+     "vacated_at_t": null,
+     "empty_views": 0,
+     "looks": 15,
+     "hit_rate": 0.118,
+     "p_miss": 1.0,
+     "size_m": 0.51,
+     "lookalike": false
+    }
+   ]
+  },
+  {
+   "id": "object:red_bin",
+   "layer": "object",
+   "name": "red_bin",
+   "status": "present",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": {
+    "id": 0,
+    "x": 2.78,
+    "y": 7.21,
+    "method": "depth",
+    "first_seen_t": 25.0,
+    "last_seen_t": 26.75,
+    "frames": 4,
+    "tracks": 1,
+    "best_inliers": 14,
+    "vacated_at_t": null,
+    "empty_views": 12,
+    "looks": 9,
+    "hit_rate": 0.455,
+    "p_miss": 0.0885,
+    "size_m": 0.82,
+    "lookalike": false
+   },
+   "placements": [
+    {
+     "id": 0,
+     "x": 2.78,
+     "y": 7.21,
+     "method": "depth",
+     "first_seen_t": 25.0,
+     "last_seen_t": 26.75,
+     "frames": 4,
+     "tracks": 1,
+     "best_inliers": 14,
+     "vacated_at_t": null,
+     "empty_views": 12,
+     "looks": 9,
+     "hit_rate": 0.455,
+     "p_miss": 0.0885,
+     "size_m": 0.82,
+     "lookalike": false
+    }
+   ]
+  },
+  {
+   "id": "object:coffee",
+   "layer": "object",
+   "name": "coffee",
+   "status": "removed",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": null,
+   "placements": [
+    {
+     "id": 0,
+     "x": 9.933,
+     "y": 3.44,
+     "method": "depth",
+     "first_seen_t": 6.75,
+     "last_seen_t": 12.25,
+     "frames": 21,
+     "tracks": 1,
+     "best_inliers": 38,
+     "vacated_at_t": 12.5,
+     "empty_views": 26,
+     "looks": 20,
+     "hit_rate": 0.864,
+     "p_miss": 1.63e-08,
+     "size_m": 0.52,
+     "lookalike": false
+    }
+   ]
+  },
+  {
+   "id": "object:cat",
+   "layer": "object",
+   "name": "cat",
+   "status": "present",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": {
+    "id": 0,
+    "x": 6.908,
+    "y": 7.236,
+    "method": "depth",
+    "first_seen_t": 13.75,
+    "last_seen_t": 56.0,
+    "frames": 45,
+    "tracks": 3,
+    "best_inliers": 189,
+    "vacated_at_t": null,
+    "empty_views": 1,
+    "looks": 35,
+    "hit_rate": 0.973,
+    "p_miss": 0.027,
+    "size_m": 0.63,
+    "lookalike": false
+   },
+   "placements": [
+    {
+     "id": 0,
+     "x": 6.908,
+     "y": 7.236,
+     "method": "depth",
+     "first_seen_t": 13.75,
+     "last_seen_t": 56.0,
+     "frames": 45,
+     "tracks": 3,
+     "best_inliers": 189,
+     "vacated_at_t": null,
+     "empty_views": 1,
+     "looks": 35,
+     "hit_rate": 0.973,
+     "p_miss": 0.027,
+     "size_m": 0.63,
+     "lookalike": false
+    }
+   ]
+  },
+  {
+   "id": "object:rocket",
+   "layer": "object",
+   "name": "rocket",
+   "status": "present",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": {
+    "id": 0,
+    "x": -0.02,
+    "y": 3.93,
+    "method": "depth",
+    "first_seen_t": 24.25,
+    "last_seen_t": 69.0,
+    "frames": 35,
+    "tracks": 3,
+    "best_inliers": 68,
+    "vacated_at_t": null,
+    "empty_views": 1,
+    "looks": 40,
+    "hit_rate": 0.762,
+    "p_miss": 0.238,
+    "size_m": 0.82,
+    "lookalike": false
+   },
+   "placements": [
+    {
+     "id": 0,
+     "x": -0.02,
+     "y": 3.93,
+     "method": "depth",
+     "first_seen_t": 24.25,
+     "last_seen_t": 69.0,
+     "frames": 35,
+     "tracks": 3,
+     "best_inliers": 68,
+     "vacated_at_t": null,
+     "empty_views": 1,
+     "looks": 40,
+     "hit_rate": 0.762,
+     "p_miss": 0.238,
+     "size_m": 0.82,
+     "lookalike": false
+    }
+   ]
+  },
+  {
+   "id": "object:colorwheel",
+   "layer": "object",
+   "name": "colorwheel",
+   "status": "not_found",
+   "n_objects": 0,
+   "ambiguous": false,
+   "current": null,
+   "placements": []
+  }
+ ],
+ "links": [
+  {
+   "source": "place:0",
+   "target": "place:1",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:1",
+   "target": "place:2",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:2",
+   "target": "place:3",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:3",
+   "target": "place:4",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:4",
+   "target": "place:5",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:5",
+   "target": "place:6",
+   "relation": "connects",
+   "distance_m": 1.002
+  },
+  {
+   "source": "place:6",
+   "target": "place:7",
+   "relation": "connects",
+   "distance_m": 1.073
+  },
+  {
+   "source": "place:7",
+   "target": "place:8",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:8",
+   "target": "place:9",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:9",
+   "target": "place:10",
+   "relation": "connects",
+   "distance_m": 1.016
+  },
+  {
+   "source": "place:10",
+   "target": "place:11",
+   "relation": "connects",
+   "distance_m": 1.084
+  },
+  {
+   "source": "place:11",
+   "target": "place:12",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:12",
+   "target": "place:13",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:13",
+   "target": "place:14",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:14",
+   "target": "place:15",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:15",
+   "target": "place:16",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:16",
+   "target": "place:17",
+   "relation": "connects",
+   "distance_m": 1.081
+  },
+  {
+   "source": "place:17",
+   "target": "place:18",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:18",
+   "target": "place:19",
+   "relation": "connects",
+   "distance_m": 1.05
+  },
+  {
+   "source": "place:0",
+   "target": "place:19",
+   "relation": "connects",
+   "distance_m": 1.201
+  },
+  {
+   "source": "object:toolbox",
+   "target": "place:11",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:red_bin",
+   "target": "place:14",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:coffee",
+   "target": "place:6",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:cat",
+   "target": "place:10",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:rocket",
+   "target": "place:17",
+   "relation": "seen_from"
+  }
+ ]
+}

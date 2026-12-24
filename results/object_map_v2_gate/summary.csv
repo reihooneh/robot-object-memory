@@ -1,0 +1,13 @@
+labs,setup,queries,found,objects per query: per frame,objects per query: per sighting,objects per query: object map,count correct (found),placement precision,placement recall,placement error m,change correct,status correct,current location correct,current location error m
+tune,depth + odometry heading,36,0.694,13.167,1.722,1.04,0.96,1.0,0.714,0.049,0.9,0.611,0.639,0.305
+tune,depth + video heading,36,0.694,13.167,1.722,1.04,0.96,1.0,0.714,0.34,0.9,0.611,0.639,0.65
+tune,no depth + odometry heading,36,0.694,13.167,1.722,1.0,1.0,0.769,0.476,0.226,0.9,0.472,0.5,1.449
+tune,no depth + video heading,36,0.694,13.167,1.722,1.12,0.88,0.368,0.333,0.652,0.909,0.333,0.306,1.287
+test,depth + odometry heading,72,0.708,12.458,1.611,1.059,0.941,1.0,0.69,0.053,0.833,0.528,0.569,0.469
+test,depth + video heading,72,0.708,12.458,1.611,1.078,0.922,0.983,0.69,0.296,0.755,0.458,0.514,0.807
+test,no depth + odometry heading,72,0.708,12.458,1.611,1.059,0.961,0.807,0.548,0.284,0.8,0.403,0.472,1.303
+test,no depth + video heading,72,0.708,12.458,1.611,1.157,0.843,0.247,0.226,0.594,0.889,0.306,0.306,1.7
+lab 2 only,depth + odometry heading,36,0.722,12.167,1.694,1.077,0.923,1.0,0.714,0.054,0.788,0.528,0.583,0.565
+lab 2 only,depth + video heading,36,0.722,12.167,1.694,1.115,0.885,0.968,0.714,0.249,0.635,0.389,0.472,1.012
+lab 2 only,no depth + odometry heading,36,0.722,12.167,1.694,1.038,0.962,0.759,0.524,0.336,0.727,0.361,0.444,1.581
+lab 2 only,no depth + video heading,36,0.722,12.167,1.694,1.231,0.769,0.293,0.286,0.638,0.909,0.306,0.361,1.78
