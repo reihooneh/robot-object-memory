@@ -289,6 +289,77 @@ def render(scene: Scene, panels: list[Segment], x: float, y: float, heading: flo
     return (out, vis) if return_visibility else out
 
 
+def render_depth(scene: Scene, panels: list[Segment], x: float, y: float, heading: float,
+                 size=(640, 480), hfov_deg: float = 70.0) -> np.ndarray:
+    """Depth image (metres along the optical axis, float32) for the same camera
+    as `render`: what a stereo depth camera would measure, before noise."""
+    W, H = size
+    f = (W / 2) / np.tan(np.radians(hfov_deg) / 2)
+    cols = np.arange(W) + 0.5 - W / 2
+    ang = heading - np.arctan(cols / f)
+    dirs = np.stack([np.cos(ang), np.sin(ang)], 1)
+    o = np.array([x, y])
+    cosf = np.cos(ang - heading)
+    rows = (np.arange(H) + 0.5)[:, None]
+    best_r = np.full(W, np.inf)
+    for seg in scene.walls:
+        r, _ = _intersect(o, dirs, seg)
+        best_r = np.minimum(best_r, r)
+    zw = best_r * cosf                                        # z-depth of the wall in each column
+    Z = CAM_H + (H / 2 - rows) * zw[None, :] / f              # world height seen on the wall
+    with np.errstate(divide="ignore"):
+        floor = np.where(rows > H / 2, CAM_H * f / (rows - H / 2), np.inf)
+        ceil = np.where(rows < H / 2, (WALL_H - CAM_H) * f / (H / 2 - rows), np.inf)
+    depth = np.broadcast_to(zw[None, :], (H, W)).copy()
+    depth = np.where(Z < 0, np.broadcast_to(floor, (H, W)), depth)
+    depth = np.where(Z > WALL_H, np.broadcast_to(ceil, (H, W)), depth)
+    for seg in panels:
+        r, _ = _intersect(o, dirs, seg)
+        cm = r < best_r
+        if not cm.any():
+            continue
+        zd = r[cm] * cosf[cm]
+        zz = CAM_H + (H / 2 - rows) * zd[None, :] / f
+        inside = (zz >= seg.z0) & (zz <= seg.z1)
+        block = depth[:, cm]
+        block[inside] = np.broadcast_to(zd[None, :], inside.shape)[inside]
+        depth[:, cm] = block
+    return depth.astype(np.float32)
+
+
+def add_depth(out_dir: str | Path, seed: int, max_range_m: float = 8.0, verbose: bool = False) -> None:
+    """Write depth/NNNNNN.png (uint16, millimetres; 0 = no measurement) for a
+    rendered dataset and add a `depth_file` column to frames.csv.
+
+    Noise follows a stereo camera: the error grows with the square of the
+    distance (sigma = 3 mm + 0.8 % * z^2 per metre), and nothing is measured
+    beyond `max_range_m`. The noise has its own random stream, so the colour
+    frames are unchanged."""
+    out = Path(out_dir)
+    scene = Scene(seed)
+    cam = json.loads((out / "camera.json").read_text())
+    gt = pd.read_csv(out / "gt_poses.csv")
+    frames = pd.read_csv(out / "frames.csv")
+    rng = np.random.default_rng(10_000 + seed)
+    (out / "depth").mkdir(exist_ok=True)
+    files = []
+    for r in gt.itertuples():
+        state = "lap1" if r.lap < 1 else "lap2"
+        d = render_depth(scene, scene.panels(state), r.x, r.y, r.heading, size=(cam["width"], cam["height"]),
+                         hfov_deg=cam["hfov_deg"])
+        d = d + rng.normal(0, 1, d.shape).astype(np.float32) * (0.003 + 0.008 * d ** 2)
+        d[(d > max_range_m) | ~np.isfinite(d) | (d < 0.1)] = 0
+        rel = f"depth/{r.frame_id:06d}.png"
+        cv2.imwrite(str(out / rel), np.round(d * 1000).astype(np.uint16))
+        files.append(rel)
+    frames["depth_file"] = files
+    frames.to_csv(out / "frames.csv", index=False)
+    cam["depth_scale"] = 0.001
+    (out / "camera.json").write_text(json.dumps(cam))
+    if verbose:
+        print(f"depth written for {len(files)} frames in {out}")
+
+
 # ------------------------------------------------------------------ trajectory
 
 def walk(laps: int = 2, speed: float = 0.6, fps: float = 4.0, yaw_amp_deg: float = 35.0,

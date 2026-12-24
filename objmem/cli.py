@@ -16,6 +16,7 @@ objmem app banks/lab_dino
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -179,6 +180,49 @@ def cmd_synth(a):
           f"poses_odometry.csv = exact poses, as a robot's odometry would give")
 
 
+def cmd_ingest(a):
+    from .ingest import describe_lerobot, ingest_lerobot
+    if a.describe:
+        print(json.dumps(describe_lerobot(a.dataset), indent=1))
+        return
+    ingest_lerobot(a.dataset, a.out, episode=a.episode, fps=a.fps, camera=a.camera, depth_camera=a.depth_camera,
+                   hfov_deg=a.hfov, yaw=a.yaw, x=a.x, y=a.y, depth_scale=a.depth_scale)
+
+
+def cmd_merge(a):
+    from .ingest import merge_walks
+    align = a.align if a.align in ("auto", "none") else a.align.split(";")
+    merge_walks(a.walks, a.out, align=align, gap_s=a.gap_s)
+
+
+def cmd_objmap(a):
+    from .memory import MemoryBank
+    from .objectmap import DepthReader, build_object, frames_for_map
+    from .query import QueryParams, query_image
+    from .scenegraph import SceneGraph
+    bank = MemoryBank.load(a.bank)
+    ds = Path(a.dataset or bank.config["dataset_dir"])
+    hfov = bank.camera.get("hfov_deg") or json.loads((ds / "camera.json").read_text())["hfov_deg"]
+    frames = frames_for_map(bank)
+    depth = DepthReader(ds) if not a.no_depth else None
+    graph = SceneGraph.from_trajectory(frames)
+    for spec in a.object:
+        name, photo = spec.split("=", 1)
+        res = query_image(bank, photo, QueryParams())
+        node = build_object(name, frames, res, hfov, bank=bank, depth=depth if depth and depth.ok else None)
+        graph.add_object(node)
+        print(node.summary())
+        if a.route_from:
+            sx, sy = (float(v) for v in a.route_from.split(","))
+            r = graph.route_to(name, (sx, sy))
+            if r:
+                print(f"  route: {len(r['path'])} places, {r['length_m']} m, stand at {r['goal_xy']} "
+                      f"and look towards {r['look_deg']} deg")
+    if a.out:
+        graph.save(a.out)
+        print(f"scene graph -> {a.out}")
+
+
 def cmd_app(a):
     from .app import launch
     launch(a.bank, share=a.share, port=a.port)
@@ -280,6 +324,33 @@ def main(argv=None):
     p.add_argument("--height", type=int, default=480)
     p.add_argument("--no-visual-heading", action="store_true")
     p.set_defaults(fn=cmd_synth)
+
+    p = sub.add_parser("ingest-lerobot", help="robot recording in the LeRobot layout (Hugging Face) -> dataset")
+    p.add_argument("dataset"); p.add_argument("out", nargs="?")
+    p.add_argument("--describe", action="store_true", help="list cameras, state vectors and episodes, then stop")
+    p.add_argument("--episode", type=int, default=0)
+    p.add_argument("--fps", type=float, default=4.0)
+    p.add_argument("--camera"); p.add_argument("--depth-camera")
+    p.add_argument("--hfov", type=float, help="horizontal field of view of the camera, degrees")
+    p.add_argument("--yaw", help="feature:element with the heading, e.g. observation.state:imu_yaw")
+    p.add_argument("--x"); p.add_argument("--y")
+    p.add_argument("--depth-scale", type=float, default=0.001, help="metres per depth unit")
+    p.set_defaults(fn=cmd_ingest)
+
+    p = sub.add_parser("merge-walks", help="join recorded walks into one dataset and one map frame")
+    p.add_argument("out"); p.add_argument("walks", nargs="+")
+    p.add_argument("--align", default="auto", help='auto | none | "x,y,yaw_deg;..." (one per extra walk)')
+    p.add_argument("--gap-s", type=float, default=10.0)
+    p.set_defaults(fn=cmd_merge)
+
+    p = sub.add_parser("object-map", help="objects as single nodes (moved / removed / present) + scene graph")
+    p.add_argument("bank")
+    p.add_argument("--object", action="append", required=True, help="name=photo.jpg (repeat)")
+    p.add_argument("--dataset", help="dataset folder (default: the one the bank was built from)")
+    p.add_argument("--no-depth", action="store_true")
+    p.add_argument("--route-from", help="x,y: also plan a route from here to each object")
+    p.add_argument("--out", help="write the scene graph as JSON")
+    p.set_defaults(fn=cmd_objmap)
 
     p = sub.add_parser("app", help="interactive demo page (needs gradio)")
     p.add_argument("bank")

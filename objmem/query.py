@@ -65,6 +65,8 @@ class QueryResult:
     object_estimate: dict | None = None
     latency_ms: float = 0.0
     params: QueryParams = field(default_factory=QueryParams)
+    verification: dict = field(default_factory=dict)   # frame_id -> Verification, for every verified frame
+    q_local: tuple | None = None                       # query keypoints, to look again at chosen frames
 
     def summary(self) -> str:
         lines = ["Top matches:"]
@@ -174,7 +176,7 @@ def run_query(bank: MemoryBank, qvecs: np.ndarray, params: QueryParams | None = 
     if p.localise and last is not None:
         obj = _localise(bank, scores, last, ver, p)
     ms = (time.perf_counter() - t0) * 1000
-    return QueryResult(scores, top, sightings, last, thr, verified, obj, ms, p)
+    return QueryResult(scores, top, sightings, last, thr, verified, obj, ms, p, ver, q_local)
 
 
 def _localise(bank: MemoryBank, scores: pd.DataFrame, sighting: dict, ver: dict, p: QueryParams) -> dict | None:
