@@ -17,6 +17,46 @@ data/lab/
   floorplan.json      {"extent": [xmin, xmax, ymin, ymax]} in metres, for plots
 ```
 
+## 0. The K1 recordings on Hugging Face (walk 1 / walk 2)
+
+The team's recordings are on the Hugging Face organisation
+[Western-Sydney-University](https://huggingface.co/Western-Sydney-University). The ones
+with people in them are private: you need a Hugging Face account that has been added to
+the organisation. Then:
+
+```bash
+pip install -e ".[all]" huggingface_hub pyarrow
+huggingface-cli login                                   # paste a read token from your Hugging Face settings
+huggingface-cli download Western-Sydney-University/<dataset> --repo-type dataset --local-dir data/k1_raw   # newer versions: hf download ...
+
+objmem ingest-lerobot data/k1_raw --describe             # cameras, state vectors (IMU, odometry), episodes
+objmem ingest-lerobot data/k1_raw data/walk1 --episode 0 --fps 4 --hfov <camera hfov>
+objmem ingest-lerobot data/k1_raw data/walk2 --episode 1 --fps 4 --hfov <camera hfov>
+objmem merge-walks data/lab_walks data/walk1 data/walk2  # one time line, one map frame
+objmem build data/lab_walks banks/lab_walks --extractor dinov2 --mode both
+objmem object-map banks/lab_walks --object toolbox=photos/toolbox.jpg --object chair=photos/chair.jpg \
+       --route-from 0,0 --out results/lab_walks/scene_graph.json
+```
+
+* **Layout.** The importer reads the LeRobot dataset layout (v3.0 shared files, or v2.x
+  one file per episode): Parquet tables plus one MP4 per camera, or images stored in the
+  table. It picks the colour camera and a depth stream by name; `--camera`,
+  `--depth-camera`, `--yaw`, `--x`, `--y` name them explicitly if the guess is wrong
+  (`--describe` lists the choices).
+* **Poses.** If the state vector has a yaw (or an orientation quaternion) and x / y
+  odometry, `poses_robot.csv` is written from them. Use it: heading from the IMU is much
+  better than heading from the video (see RESULTS_OBJECT_MAP.md).
+* **Two walks, two odometry frames.** Each walk's odometry starts at its own origin.
+  `merge-walks` finds places both walks saw (global descriptor + RootSIFT verification),
+  estimates walk 2's shift and rotation, and moves it into walk 1's frame. On a test
+  with a 25° / 1.1 m offset it recovered the poses to 8 cm on average (28 cm worst).
+  Use `--align none` if both walks started from the same marked spot, or give
+  `--align "x,y,yaw_deg"` by hand.
+* **Depth.** Depth images are read with `depth_scale` metres per unit (default 0.001 =
+  millimetres). Check the K1 SDK value and pass `--depth-scale` if it differs.
+* The importer was tested on mock recordings in this layout (tests/test_objectmap.py);
+  the K1 field names will be checked as soon as the data is accessible.
+
 ## 1. Recording a walk
 
 **With a phone (stand-in for the robot)**

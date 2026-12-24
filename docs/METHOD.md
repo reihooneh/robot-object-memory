@@ -266,3 +266,52 @@ A better selection rule, for example OWLv2 objectness, is a good experiment.
 All methods, including exact, are scored at **place** level, so the comparison is
 fair. Place-level recall is easier than frame-level recall, so compare these numbers
 only with each other. A "random ranking" row gives the chance level.
+
+
+## 11. Object-level map and change detection
+
+Background and related work: [MAPPING_BACKGROUND.md](MAPPING_BACKGROUND.md).
+Code: `objectmap.py`, `scenegraph.py`. Results: [RESULTS_OBJECT_MAP.md](RESULTS_OBJECT_MAP.md).
+
+Labelling frames one by one puts an object on the map once per view (a chair seen from
+20 angles becomes 20 chairs). The object map fuses views into one node per object.
+
+**Detections.** Every frame that passes geometric verification (12+ inliers) gives the
+object's image position (median of the inlier keypoints). With depth, the median depth
+at the inliers turns it into a floor-plan point:
+p = robot + z·forward + ((u − W/2)·z/f)·right. The matched area's width in metres
+(inlier spread × z / f) estimates the object's size.
+
+**Tracks → placements.** Detections less than 2 s apart form a track (one pass). Each
+track's position is the inlier-weighted median of its depth points, or the crossing
+of its rays without depth. Tracks join an existing placement when they are closer than a
+gate made of three terms. The first is a base radius (0.8 m). The second is the heading
+uncertainty: a heading error σ moves a point seen from range r by about σ·r, so the gate
+grows by 2σ·r, as in a Mahalanobis gate. The third is the object's size: 0.6 × the sum of
+the two widths, because partial views of a large poster land on different parts of it.
+Bearing-only tracks join when the joint triangulation is consistent (every ray within
+the same gate). A final pass merges placements that ended up overlapping.
+
+**Is it still there?** For each placement, a *look* is a frame from roughly where the
+object was recognised before, meaning within 30° of direction and within 35% + 0.3 m of
+distance. The placement must be at least 6° inside the image edge and, with depth, unblocked.
+Every look is verified with the query's own keypoints. Up to the last detection, the
+fraction of looks that recognised it estimates the per-look hit rate r (with a +1/+2
+prior). After it, k empty looks would happen with probability (1 − r)^k if the object
+were still there. Looks within one pass are correlated, so each pass counts for at most 3.
+Below 5% (and with at least 3 empty looks) the placement is **vacated**.
+
+**Objects.** Placements whose best inlier count is under 35% of the strongest are kept
+but flagged as look-alikes. A placement is known to be occupied from its first to its
+last sighting if it was later found empty, and to the end of the walk otherwise. If two
+placements are known to be occupied at the same time, they are two objects (*multiple*).
+Otherwise, an old vacated placement plus a newer one means *moved*. One vacated
+placement and nothing else means *removed*, and one occupied placement means *present*.
+If an old placement was never re-checked, the answer is marked ambiguous: the object
+was moved, or there is a second copy.
+
+**Scene graph.** Place nodes every 1 m along the walk; a frame within 0.7 m of a known
+place reuses it, so later laps close the loop. Edges join places visited one after
+another. Each object links to the place it was best seen from and to objects within
+1.5 m. `route_to` runs Dijkstra over the place graph and returns the path, the place to
+stand at, and the direction to look. The graph is saved as node-link JSON.

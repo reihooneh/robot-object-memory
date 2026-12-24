@@ -30,6 +30,22 @@ python scripts/run_benchmark.py --extractor dinov2:model_name=facebook/dinov2-ba
 
 ## Week 3: baseline on the real recording
 
+The team's K1 recordings (walk 1 and walk 2, with objects moved in between) come first:
+
+```bash
+objmem ingest-lerobot data/k1_raw data/walk1 --episode 0 --fps 4 --hfov <hfov>
+objmem ingest-lerobot data/k1_raw data/walk2 --episode 1 --fps 4 --hfov <hfov>
+objmem merge-walks data/lab_walks data/walk1 data/walk2
+objmem build data/lab_walks banks/lab_walks --extractor dinov2 --mode both
+objmem object-map banks/lab_walks --object <name>=<photo> ... --out results/lab_walks/scene_graph.json
+```
+
+**To show:** for each object that was moved, the object node (moved / present, and
+where), and whether frame-by-frame labelling would have duplicated it. Ask which objects
+were moved, and photograph them, to get ground truth.
+
+For a phone recording of your own:
+
 ```bash
 objmem extract-frames walk.mp4 data/lab --fps 3
 objmem poses data/lab --keyframes data/lab/keyframes.csv --visual-heading --hfov 67
