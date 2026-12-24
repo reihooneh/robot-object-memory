@@ -11,6 +11,10 @@ someone shows the system a **fresh photo of an object**, and the system answers:
 3. **Where is the object itself?** A point on the floor plan, triangulated from
    several views.
 4. **How sure is it?** Verified answer, or a best guess.
+5. **Is it the same object, and has it moved?** Every view of an object is fused into
+   **one object node** (not one per frame), with its history. Each object comes out as
+   present, moved, removed, or several copies, and the nodes sit in a small scene graph
+   with a route to go and look.
 
 ![example](results/benchmark_dinov2/examples/toolbox_insitu_0_verified_floorplan.png)
 
@@ -53,6 +57,21 @@ What these results show:
    verify, and their last sighting is often missed (8% correct).
 
 Full tables for both descriptors: [docs/RESULTS_BENCHMARK.md](docs/RESULTS_BENCHMARK.md).
+
+**Object-level map** (test labs, 72 queries, simulated stereo depth, heading from video):
+
+| method | map entries per real object |
+|---|---|
+| every verified frame is an object | 12.5 |
+| every sighting is an object | 1.61 |
+| **object map: views fused into one node** | **1.02** (exactly 1 in 98% of queries) |
+
+With depth and odometry heading, every placement lands within about 5 cm of the truth.
+The removed poster is called removed in 10 of 12 queries, and the moved toolbox moved
+in 7 of 12. Full tables and a note on how the test labs were used:
+[docs/RESULTS_OBJECT_MAP.md](docs/RESULTS_OBJECT_MAP.md).
+Background on scene graphs and how this relates to ConceptGraphs, HOV-SG, Hydra and Clio:
+[docs/MAPPING_BACKGROUND.md](docs/MAPPING_BACKGROUND.md).
 These are synthetic results. They test the method; the lab recording is the real test.
 
 ---
@@ -67,7 +86,7 @@ python -m venv .venv
 # Windows:      .venv\Scripts\activate
 # macOS/Linux:  source .venv/bin/activate
 pip install -e ".[all]"
-pytest                         # 32 tests, about 1.5 minutes
+pytest                         # 41 tests, about 1 minute
 ```
 
 ## Reproduce the benchmark
@@ -75,9 +94,23 @@ pytest                         # 32 tests, about 1.5 minutes
 ```bash
 python scripts/run_benchmark.py --extractor dinov2   # DINOv2-small, main results (~1 h on a laptop CPU; weights download once, under 100 MB)
 python scripts/run_benchmark.py                      # classical colour + HOG descriptor (~20 min)
+python scripts/run_object_map.py                     # object-level map + change detection (~30 min, after the DINOv2 run)
 ```
 
 Results go to `results/benchmark_dinov2/` and `results/benchmark/`.
+
+## Use it on the K1 recordings (Hugging Face)
+
+```bash
+objmem ingest-lerobot data/k1_raw --describe                  # what the recording contains
+objmem ingest-lerobot data/k1_raw data/walk1 --episode 0 --fps 4 --hfov <hfov>
+objmem ingest-lerobot data/k1_raw data/walk2 --episode 1 --fps 4 --hfov <hfov>
+objmem merge-walks data/lab_walks data/walk1 data/walk2       # aligns walk 2 to walk 1 from shared views
+objmem build data/lab_walks banks/lab_walks --extractor dinov2 --mode both
+objmem object-map banks/lab_walks --object toolbox=toolbox.jpg --route-from 0,0 --out scene_graph.json
+```
+
+Details (access, field names, depth scale): [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md#0-the-k1-recordings-on-hugging-face-walk-1--walk-2).
 
 ## Use it on a real recording
 
@@ -123,6 +156,9 @@ query photo ─► stage 1: retrieval (descriptor similarity) ──► shortlis
 | `localise.py` | **object triangulation** from bearing rays (weighted least squares, with checks) |
 | `evaluate.py` | R@K, AP, last-seen accuracy, robot/object errors, "difficult" labels, bootstrap CIs |
 | `vsa.py` | compact hyperdimensional memories: binary, bundle, bind |
+| `objectmap.py` | **object-level map**: fuses verified views into one node per object (depth or rays), uncertainty-scaled association, "still there?" test, moved / removed / multiple |
+| `scenegraph.py` | places along the walk (loops closed), object nodes, seen-from / near edges, route planning, JSON export |
+| `ingest.py` | LeRobot-layout recordings (Hugging Face) → dataset; joins several walks into one map frame |
 | `synthetic.py` | ray-cast test labs with exact ground truth, object moves and lighting change |
 | `viz.py`, `app.py` | floor-plan answers, top matches, score timelines; demo web page |
 
@@ -137,6 +173,10 @@ The plan for weeks 3–8: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
   average, mostly at fast turns. That is why triangulation is twice as accurate with
   odometry heading. On real recordings, use the robot's odometry/IMU, or estimate
   heading from the video at a higher frame rate.
+- **Object map covers the objects you ask about.** Mapping every object in the room
+  needs a class-agnostic detector (OWLv2, SAM) on every frame, which is GPU work.
+- **Change detection depends on recognition.** If a lighting change stops recognition
+  for a whole pass, the "still there?" test can see an empty placement. More walks help.
 - **Synthetic benchmark.** The scenes are flat-shaded with 2D objects. The benchmark
   tests the method and the code, not real-world performance.
 - **Build time.** Re-running DINOv2 on each tile takes about 25 min per 300-frame walk

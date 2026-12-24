@@ -23,8 +23,10 @@ dependencies = [
 dino = ["torch>=2.1", "transformers>=4.40"]
 # Interactive demo page
 app = ["gradio>=4.0"]
+# Robot recordings in the LeRobot layout (Hugging Face)
+robot = ["pyarrow>=12", "huggingface_hub>=0.20"]
 dev = ["pytest>=7"]
-all = ["torch>=2.1", "transformers>=4.40", "gradio>=4.0", "pytest>=7"]
+all = ["torch>=2.1", "transformers>=4.40", "gradio>=4.0", "pytest>=7", "pyarrow>=12", "huggingface_hub>=0.20"]
 
 [project.scripts]
 objmem = "objmem.cli:main"
