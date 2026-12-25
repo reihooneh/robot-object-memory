@@ -86,7 +86,7 @@ python -m venv .venv
 # Windows:      .venv\Scripts\activate
 # macOS/Linux:  source .venv/bin/activate
 pip install -e ".[all]"
-pytest                         # 41 tests, about 1 minute
+pytest                         # 45 tests, about 1.5 minutes
 ```
 
 ## Reproduce the benchmark
@@ -99,18 +99,40 @@ python scripts/run_object_map.py                     # object-level map + change
 
 Results go to `results/benchmark_dinov2/` and `results/benchmark/`.
 
-## Use it on the K1 recordings (Hugging Face)
+## The real robot: Booster K1 lab walks
+
+Run on the team's two recorded walks (an hour apart, objects moved in between):
+[docs/RESULTS_K1.md](docs/RESULTS_K1.md). In short:
+
+* Camera + IMU path for both walks (walk 2 has no odometry position), joined into one map from
+  63 places both walks saw (61 agree, to 0.14 m / 1.2°). Walk 1's camera path vs the robot's
+  own odometry: 0.45 m RMS over about 30 m.
+* Fixed wall posters seen in both walks land **4 cm** apart; 115 verified views become 8 object
+  nodes; every match in a checked sample of 25 is right.
+* Honest failures: a TV screen was wrongly called removed (reflections fool appearance and
+  depth), and the green chair's 2.5 m move was missed because walk 1 only sees it small. The
+  robot's wide 544 × 448 camera makes most objects too small to verify from crops.
 
 ```bash
-objmem ingest-lerobot data/k1_raw --describe                  # what the recording contains
-objmem ingest-lerobot data/k1_raw data/walk1 --episode 0 --fps 4 --hfov <hfov>
-objmem ingest-lerobot data/k1_raw data/walk2 --episode 1 --fps 4 --hfov <hfov>
+python scripts/extract_k1_bag.py k1-walks/bags/walk1 data/k1/walk1 --fps 10
+python scripts/extract_k1_bag.py k1-walks/bags/walk2 data/k1/walk2 --fps 10
+python scripts/run_k1_walks.py data/k1 --queries data/k1/queries
+```
+
+No pictures from the recordings are in this repository (people are recognisable in them).
+
+## Other robot recordings (LeRobot layout on Hugging Face)
+
+```bash
+objmem ingest-lerobot data/robot_raw --describe                  # what the recording contains
+objmem ingest-lerobot data/robot_raw data/walk1 --episode 0 --fps 4 --hfov <hfov>
+objmem ingest-lerobot data/robot_raw data/walk2 --episode 1 --fps 4 --hfov <hfov>
 objmem merge-walks data/lab_walks data/walk1 data/walk2       # aligns walk 2 to walk 1 from shared views
 objmem build data/lab_walks banks/lab_walks --extractor dinov2 --mode both
 objmem object-map banks/lab_walks --object toolbox=toolbox.jpg --route-from 0,0 --out scene_graph.json
 ```
 
-Details (access, field names, depth scale): [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md#0-the-k1-recordings-on-hugging-face-walk-1--walk-2).
+Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
 
 ## Use it on a real recording
 
@@ -159,6 +181,7 @@ query photo ─► stage 1: retrieval (descriptor similarity) ──► shortlis
 | `objectmap.py` | **object-level map**: fuses verified views into one node per object (depth or rays), uncertainty-scaled association, "still there?" test, moved / removed / multiple |
 | `scenegraph.py` | places along the walk (loops closed), object nodes, seen-from / near edges, route planning, JSON export |
 | `ingest.py` | LeRobot-layout recordings (Hugging Face) → dataset; joins several walks into one map frame |
+| `rgbd_odometry.py` | camera path from colour + depth (PnP on keyframes), heading from the IMU, floor from depth; joins two walks from shared places solved in 3D |
 | `synthetic.py` | ray-cast test labs with exact ground truth, object moves and lighting change |
 | `viz.py`, `app.py` | floor-plan answers, top matches, score timelines; demo web page |
 
