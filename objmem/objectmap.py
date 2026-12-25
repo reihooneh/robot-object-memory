@@ -63,6 +63,9 @@ class ObjectMapParams:
     occlusion_tol_m: float = 0.35    # depth this much shorter than the placement = something in the way
     lookalike_rel: float = 0.35      # placements whose best match < this x the best = look-alike, not counted
     size_merge: float = 0.6          # placements closer than this x their summed widths are one placement
+    check_appeared: bool = False     # also run the miss test BEFORE the first sighting: was the spot empty earlier?
+    depth_confirms_removal: bool = False   # "removed" only if depth sees past the spot in the empty looks
+    free_margin_m: float = 0.3       # ... depth this much beyond the placement = the spot is free
     heading_sigma_deg: float = 2.0   # heading uncertainty (2 = odometry/IMU; ~10 for heading from video):
                                      # the merge distance grows by 2 sigma x range, as in a Mahalanobis gate
 
@@ -98,6 +101,10 @@ class Placement:
     hit_rate: float = float("nan")    # fraction of those looks that recognised it
     p_miss: float = float("nan")      # P(all later empty looks miss it | it is still there)
     lookalike: bool = False
+    appeared_at: float | None = None  # first sighting, when earlier looks found the spot empty (check_appeared)
+    looks_before: int = 0             # empty looks before the first sighting
+    p_miss_before: float = float("nan")
+    geometry: str = "unknown"         # empty looks, according to depth: "free" | "surface" | "unknown"
 
     @property
     def size_m(self) -> float:
@@ -124,7 +131,9 @@ class Placement:
                 "empty_views": self.empty_views, "looks": self.looks,
                 "hit_rate": None if not np.isfinite(self.hit_rate) else round(self.hit_rate, 3),
                 "p_miss": None if not np.isfinite(self.p_miss) else float(f"{self.p_miss:.3g}"),
-                "size_m": round(self.size_m, 2), "lookalike": self.lookalike}
+                "size_m": round(self.size_m, 2), "lookalike": self.lookalike,
+                "appeared_at_t": None if self.appeared_at is None else round(self.appeared_at, 2),
+                "empty_looks_before": self.looks_before, "geometry_after": self.geometry}
 
 
 @dataclass
@@ -145,7 +154,10 @@ class ObjectNode:
         out = []
         for p in sorted([p for p in self.placements if not p.lookalike], key=lambda p: p.first_t):
             s = f"at ({p.x:.2f}, {p.y:.2f}) m, seen {p.first_t:.1f}-{p.last_t:.1f} s in {len(p.detections)} frames"
+            if p.appeared_at is not None:
+                s += f", new: {p.looks_before} empty looks before (P(missed) = {p.p_miss_before:.2g})"
             if p.vacated_at is not None:
+                s += (f" [depth after: {p.geometry}]" if p.geometry != "unknown" else "")
                 s += (f", gone by {p.vacated_at:.1f} s ({p.empty_views} empty looks; recognised on "
                       f"{p.hit_rate:.0%} of looks before, so P(missed | still there) = {p.p_miss:.2g})")
             out.append(s)
@@ -154,7 +166,10 @@ class ObjectNode:
     def summary(self) -> str:
         head = {"present": "is here", "moved": "was moved", "removed": "is no longer where it was seen",
                 "multiple": f"appears to be {self.n_objects} separate objects",
-                "not_found": "was not recognised anywhere on the walk"}[self.status]
+                "not_found": "was not recognised anywhere on the walk",
+                "appeared": "is new: the spot was seen empty earlier",
+                "uncertain": "was not recognised again, but depth shows something still at the spot "
+                             "(a recognition failure, or a flat object replaced)"}[self.status]
         lines = [f"{self.name} {head}" + (" (an old placement was never re-checked)" if self.ambiguous else "")]
         lines += ["  " + h for h in self.history()]
         if self.current is not None:
@@ -206,14 +221,22 @@ class DepthReader:
         return float(np.median(vals)) if vals else None
 
 
-def floor_point(x: float, y: float, heading: float, u: float, z: float, width: int, hfov_deg: float):
-    """Camera pixel column u at optical-axis depth z -> floor-plan point and horizontal range."""
+def floor_point(x: float, y: float, heading: float, u: float, z: float, width: int, hfov_deg: float,
+                v: float | None = None, pitch: float = 0.0, height_px: int | None = None):
+    """Camera pixel (u, v) at optical-axis depth z -> floor-plan point and horizontal range.
+
+    pitch: camera tilt below the horizon (rad). For a tilted camera the point's forward distance
+    on the floor is Z cos(pitch) - Y sin(pitch), with Y the camera's downward coordinate."""
     f = focal_px(width, hfov_deg)
     lateral = (u - width / 2) * z / f                     # metres to the right of the optical axis
+    forward = z
+    if pitch and v is not None and height_px is not None and math.isfinite(pitch):
+        Y = (v - height_px / 2) * z / f
+        forward = z * math.cos(pitch) - Y * math.sin(pitch)
     fwd = np.array([math.cos(heading), math.sin(heading)])
     right = np.array([math.cos(heading - math.pi / 2), math.sin(heading - math.pi / 2)])
-    p = np.array([x, y]) + z * fwd + lateral * right
-    return float(p[0]), float(p[1]), float(math.hypot(z, lateral))
+    p = np.array([x, y]) + forward * fwd + lateral * right
+    return float(p[0]), float(p[1]), float(math.hypot(forward, lateral))
 
 
 # ------------------------------------------------------------------ building
@@ -238,7 +261,10 @@ def detections_from_result(frames: pd.DataFrame, result, hfov_deg: float, depth:
                 sx = dm.shape[1] / width                    # depth may be stored at another resolution
                 z = DepthReader.sample(dm, v.frame_pts * sx)
                 if z is not None and depth_range[0] <= z <= depth_range[1]:
-                    det.px, det.py, det.range_m = floor_point(det.x, det.y, det.heading, det.u, z, width, hfov_deg)
+                    pitch = float(r["pitch"]) if "pitch" in r and np.isfinite(r.get("pitch", np.nan)) else 0.0
+                    hpx = int(r["height_px"]) if "height_px" in r and np.isfinite(r.get("height_px", np.nan)) else None
+                    det.px, det.py, det.range_m = floor_point(det.x, det.y, det.heading, det.u, z, width, hfov_deg,
+                                                              det.v, pitch, hpx)
                     det.size_m = float(np.ptp(v.frame_pts[:, 0]) * z / focal_px(width, hfov_deg))
         out.append(det)
     return sorted(out, key=lambda d: d.t)
@@ -366,6 +392,7 @@ def check_vacated(pl: Placement, frames: pd.DataFrame, hfov_deg: float, p: Objec
     cos_lim = math.cos(math.radians(p.view_angle_deg))
     det_ids = {d.frame_id for d in pl.detections}
     looks = []
+    z_beyond: dict[int, float | None] = {}
     for r in frames[frames["heading"].notna()].itertuples():
         dx, dy = pl.x - r.x, pl.y - r.y
         dist = math.hypot(dx, dy)
@@ -378,6 +405,7 @@ def check_vacated(pl: Placement, frames: pd.DataFrame, hfov_deg: float, p: Objec
         rel = math.atan2(math.sin(rel), math.cos(rel))
         if abs(rel) > half:
             continue
+        z_seen = None
         if depth is not None and r.frame_id not in det_ids:
             dm = depth(int(r.frame_id))
             if dm is not None:                       # line of sight: nothing much closer in that direction
@@ -386,9 +414,13 @@ def check_vacated(pl: Placement, frames: pd.DataFrame, hfov_deg: float, p: Objec
                 v_med = float(np.nanmedian([d.v for d in pl.detections]))
                 sx = dm.shape[1] / width
                 z = DepthReader.sample(dm, np.array([[u * sx, v_med * sx]]), r=3)
-                if z is None or z < dist * math.cos(rel) - p.occlusion_tol_m:
+                pitch = float(getattr(r, "pitch", 0.0) or 0.0)
+                pitch = pitch if math.isfinite(pitch) else 0.0
+                if z is None or z < dist * math.cos(rel) * math.cos(pitch) - p.occlusion_tol_m:
                     continue
+                z_seen = z - dist * math.cos(rel) * math.cos(pitch)     # >0: depth sees beyond the spot
         looks.append((int(r.frame_id), float(r.t)))
+        z_beyond[int(r.frame_id)] = z_seen
     if not looks:
         return
     inl = verify_fn([f for f, _ in looks]) if verify_fn is not None else {f: (p.min_inliers if f in det_ids else 0)
@@ -412,6 +444,26 @@ def check_vacated(pl: Placement, frames: pd.DataFrame, hfov_deg: float, p: Objec
         prev = t
     k_eff += min(run, p.max_looks_per_pass)
     pl.p_miss = (1 - pl.hit_rate) ** k_eff
+    # what depth saw at the spot during the empty looks
+    zs = [z_beyond[f] for f, _ in after if z_beyond.get(f) is not None]
+    if zs:
+        free = np.mean(np.array(zs) > p.free_margin_m)
+        pl.geometry = "free" if free >= 0.5 else "surface"
+    if p.check_appeared:                             # the same test, run backwards from the first sighting
+        first = min(t for f, t in looks if hit[f]) if any(hit.values()) else pl.first_t
+        before_empty = [(f, t) for f, t in looks if t < first - p.max_gap_s and not hit[f]]
+        before_hit = [f for f, t in looks if t < first - p.max_gap_s and hit[f]]
+        if not before_hit:
+            k_b, run, prev = 0, 0, None
+            for _, t in before_empty:
+                if prev is not None and t - prev > p.max_gap_s:
+                    k_b += min(run, p.max_looks_per_pass); run = 0
+                run += 1; prev = t
+            k_b += min(run, p.max_looks_per_pass)
+            pl.looks_before = len(before_empty)
+            pl.p_miss_before = (1 - pl.hit_rate) ** k_b
+            if len(before_empty) >= p.min_empty_views and pl.p_miss_before < p.miss_prob:
+                pl.appeared_at = first
     if len(after) >= p.min_empty_views and pl.p_miss < p.miss_prob:
         # report the first empty look of a LATER pass (looks right after the last detection are the same pass)
         later = [t for _, t in after if t > last + p.max_gap_s]
@@ -441,9 +493,11 @@ def resolve_objects(name: str, placements: list[Placement], p: ObjectMapParams) 
     elif len(real) >= 2:
         status = "moved"
     elif present:
-        status = "present"
+        status = "appeared" if p.check_appeared and present[0].appeared_at is not None else "present"
     else:
         status = "removed"
+        if p.depth_confirms_removal and real[0].geometry == "surface":
+            status = "uncertain"                     # not recognised again, but something is still at the spot
     current = max(present, key=lambda pl: pl.last_t) if present else None
     return ObjectNode(name, status, current, placements, max(1, n) if not ambiguous else 1, ambiguous)
 
@@ -479,6 +533,8 @@ def frames_for_map(bank) -> pd.DataFrame:
     if "width" not in fr.columns:
         if bank.local is not None:
             fr["width"] = [bank.local.get(int(f))[2][1] for f in fr["frame_id"]]
+            fr["height_px"] = [bank.local.get(int(f))[2][0] for f in fr["frame_id"]]
         else:
             fr["width"] = bank.camera.get("width")
+            fr["height_px"] = bank.camera.get("height")
     return fr

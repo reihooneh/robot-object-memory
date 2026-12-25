@@ -51,7 +51,9 @@ class MemoryBank:
     def build(cls, dataset_dir: str | Path, extractor: Extractor, mode: str = "both",
               region_source: str = "tiles", tile_scales=(0.5, 0.33), tile_overlap: float = 0.5,
               owl_top_k: int = 20, center: bool = True, fit_max_frames: int = 300,
-              local_features: bool = True, verbose: bool = True) -> "MemoryBank":
+              local_features: bool = True, verbose: bool = True, cache_dir: str | Path | None = None) -> "MemoryBank":
+        """cache_dir: keep each picture's descriptors and keypoints, keyed by the picture's content, so
+        a later build over the same pictures (e.g. two walks joined into one memory) reuses them."""
         if mode not in ("frame", "regions", "both"):
             raise ValueError("mode must be frame, regions or both")
         dataset_dir = Path(dataset_dir)
@@ -84,20 +86,45 @@ class MemoryBank:
         local_items = []
         vecs, rows = [], []
         t0 = time.time()
+        cache = Path(cache_dir) if cache_dir else None
+        if cache:
+            cache.mkdir(parents=True, exist_ok=True)
+            import hashlib
+            tag = hashlib.md5(json.dumps([extractor.config(), mode, region_source, list(tile_scales), tile_overlap,
+                                          bool(local_features)], sort_keys=True, default=str).encode()).hexdigest()[:10]
         for i, r in enumerate(frames.itertuples()):
             img = load(r)
             h, w = img.shape[:2]
-            if lf is not None:
-                pts, desc = lf(img)
-                local_items.append((r.frame_id, pts, desc, (h, w)))
-            boxes = []
-            if mode != "frame":
-                boxes = proposer(img) if proposer else tile_boxes(w, h, tile_scales, tile_overlap)
-            if hasattr(extractor, "embed_with_regions"):
-                fvec, rvecs = extractor.embed_with_regions(img, boxes)
+            hit = None
+            if cache:
+                import hashlib
+                key = hashlib.md5((frame_path(dataset_dir, r.file)).read_bytes()).hexdigest()
+                cf = cache / f"{tag}_{key}.npz"
+                if cf.exists():
+                    hit = np.load(cf)
+            if hit is not None:
+                fvec = hit["fvec"] if hit["fvec"].size else None
+                rvecs, boxes = hit["rvecs"], [tuple(b) for b in hit["boxes"]]
+                if lf is not None:
+                    local_items.append((r.frame_id, hit["pts"], hit["desc"], (h, w)))
             else:
-                fvec = extractor.embed([img])[0] if mode != "regions" else None
-                rvecs = extractor.embed_regions(img, boxes)
+                pts = desc = None
+                if lf is not None:
+                    pts, desc = lf(img)
+                    local_items.append((r.frame_id, pts, desc, (h, w)))
+                boxes = []
+                if mode != "frame":
+                    boxes = proposer(img) if proposer else tile_boxes(w, h, tile_scales, tile_overlap)
+                if hasattr(extractor, "embed_with_regions"):
+                    fvec, rvecs = extractor.embed_with_regions(img, boxes)
+                else:
+                    fvec = extractor.embed([img])[0] if mode != "regions" else None
+                    rvecs = extractor.embed_regions(img, boxes)
+                if cache:
+                    np.savez(cf, fvec=np.zeros(0) if fvec is None else fvec,
+                             rvecs=np.zeros((0, 1)) if rvecs is None or not len(boxes) else rvecs,
+                             boxes=np.array(boxes, float).reshape(-1, 4),
+                             pts=np.zeros((0, 2)) if pts is None else pts, desc=np.zeros((0, 128)) if desc is None else desc)
             if mode != "regions":
                 vecs.append(fvec[None]); rows.append((r.frame_id, "frame", 0.0, 0.0, float(w), float(h)))
             if mode != "frame" and len(boxes):
