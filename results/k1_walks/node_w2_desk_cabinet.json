@@ -1,0 +1,50 @@
+{
+ "name": "w2_desk_cabinet",
+ "status": "present",
+ "n_objects": 1,
+ "ambiguous": false,
+ "current": {
+  "id": 0,
+  "x": 1.383,
+  "y": 3.998,
+  "method": "depth",
+  "first_seen_t": 3783.11,
+  "last_seen_t": 3783.11,
+  "frames": 1,
+  "tracks": 1,
+  "best_inliers": 30,
+  "vacated_at_t": null,
+  "empty_views": 10,
+  "looks": 11,
+  "hit_rate": 0.154,
+  "p_miss": 0.606,
+  "size_m": 0.77,
+  "lookalike": false,
+  "appeared_at_t": null,
+  "empty_looks_before": 6,
+  "geometry_after": "surface"
+ },
+ "placements": [
+  {
+   "id": 0,
+   "x": 1.383,
+   "y": 3.998,
+   "method": "depth",
+   "first_seen_t": 3783.11,
+   "last_seen_t": 3783.11,
+   "frames": 1,
+   "tracks": 1,
+   "best_inliers": 30,
+   "vacated_at_t": null,
+   "empty_views": 10,
+   "looks": 11,
+   "hit_rate": 0.154,
+   "p_miss": 0.606,
+   "size_m": 0.77,
+   "lookalike": false,
+   "appeared_at_t": null,
+   "empty_looks_before": 6,
+   "geometry_after": "surface"
+  }
+ ]
+}

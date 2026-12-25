@@ -1,0 +1,52 @@
+{
+ "w1_wall_posters": {
+  "frames_w1": 38,
+  "frames_w2": 19,
+  "pos_w1": [
+   -0.35563313645633365,
+   -4.2025234083552885
+  ],
+  "pos_w2": [
+   -0.3961106952619014,
+   -4.199767112113477
+  ],
+  "walk1_vs_walk2_m": 0.041,
+  "median_spread_of_single_view_points_m": 0.215
+ },
+ "w1_wall_clock_pipes": {
+  "frames_w1": 13,
+  "frames_w2": 4,
+  "pos_w1": [
+   -4.00181367152534,
+   0.21669881160313767
+  ],
+  "pos_w2": [
+   -3.475027452352871,
+   0.15042194939770304
+  ],
+  "walk1_vs_walk2_m": 0.531,
+  "median_spread_of_single_view_points_m": 0.131
+ },
+ "w2_foam_mats": {
+  "frames_w1": 0,
+  "frames_w2": 3,
+  "pos_w1": null,
+  "pos_w2": [
+   2.9280195473309347,
+   -2.535268625918935
+  ],
+  "walk1_vs_walk2_m": null,
+  "median_spread_of_single_view_points_m": 0.037
+ },
+ "w2_foam_mats_red_floor": {
+  "frames_w1": 0,
+  "frames_w2": 7,
+  "pos_w1": null,
+  "pos_w2": [
+   2.9623715189150226,
+   -2.11083883820119
+  ],
+  "walk1_vs_walk2_m": null,
+  "median_spread_of_single_view_points_m": 0.028
+ }
+}

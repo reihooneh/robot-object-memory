@@ -1,0 +1,50 @@
+{
+ "name": "w2_foam_mats",
+ "status": "present",
+ "n_objects": 1,
+ "ambiguous": false,
+ "current": {
+  "id": 0,
+  "x": 2.928,
+  "y": -2.535,
+  "method": "depth",
+  "first_seen_t": 3705.11,
+  "last_seen_t": 3705.91,
+  "frames": 3,
+  "tracks": 1,
+  "best_inliers": 41,
+  "vacated_at_t": null,
+  "empty_views": 0,
+  "looks": 3,
+  "hit_rate": 0.6,
+  "p_miss": 1.0,
+  "size_m": 0.54,
+  "lookalike": false,
+  "appeared_at_t": null,
+  "empty_looks_before": 0,
+  "geometry_after": "unknown"
+ },
+ "placements": [
+  {
+   "id": 0,
+   "x": 2.928,
+   "y": -2.535,
+   "method": "depth",
+   "first_seen_t": 3705.11,
+   "last_seen_t": 3705.91,
+   "frames": 3,
+   "tracks": 1,
+   "best_inliers": 41,
+   "vacated_at_t": null,
+   "empty_views": 0,
+   "looks": 3,
+   "hit_rate": 0.6,
+   "p_miss": 1.0,
+   "size_m": 0.54,
+   "lookalike": false,
+   "appeared_at_t": null,
+   "empty_looks_before": 0,
+   "geometry_after": "unknown"
+  }
+ ]
+}

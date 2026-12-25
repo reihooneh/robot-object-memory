@@ -1,0 +1,50 @@
+{
+ "name": "w1_wall_posters",
+ "status": "present",
+ "n_objects": 1,
+ "ambiguous": false,
+ "current": {
+  "id": 0,
+  "x": -0.365,
+  "y": -4.201,
+  "method": "depth",
+  "first_seen_t": 19.87,
+  "last_seen_t": 3820.31,
+  "frames": 57,
+  "tracks": 6,
+  "best_inliers": 32,
+  "vacated_at_t": null,
+  "empty_views": 2,
+  "looks": 81,
+  "hit_rate": 0.663,
+  "p_miss": 0.114,
+  "size_m": 1.21,
+  "lookalike": false,
+  "appeared_at_t": null,
+  "empty_looks_before": 0,
+  "geometry_after": "surface"
+ },
+ "placements": [
+  {
+   "id": 0,
+   "x": -0.365,
+   "y": -4.201,
+   "method": "depth",
+   "first_seen_t": 19.87,
+   "last_seen_t": 3820.31,
+   "frames": 57,
+   "tracks": 6,
+   "best_inliers": 32,
+   "vacated_at_t": null,
+   "empty_views": 2,
+   "looks": 81,
+   "hit_rate": 0.663,
+   "p_miss": 0.114,
+   "size_m": 1.21,
+   "lookalike": false,
+   "appeared_at_t": null,
+   "empty_looks_before": 0,
+   "geometry_after": "surface"
+  }
+ ]
+}

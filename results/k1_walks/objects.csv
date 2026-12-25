@@ -1,0 +1,13 @@
+query,status,n_objects,ambiguous,verified_frames_walk1,verified_frames_walk2,placements,p0_x,p0_y,p0_seen,p0_frames,p0_vacated,p0_hit_rate,p0_p_miss
+w1_green_chair,not_found,0,False,0,0,0,,,,,,,
+w1_orange_cabinet,not_found,0,False,0,0,0,,,,,,,
+w1_tv_screen,removed,1,False,12,0,1,-3.01,3.34,walk1,12.0,True,0.65,3.38e-06
+w1_w_crate,not_found,0,False,0,0,0,,,,,,,
+w1_wall_clock_pipes,uncertain,1,False,13,4,1,-3.96,0.22,walk1+walk2,17.0,True,0.37,0.0416
+w1_wall_posters,present,1,False,38,19,1,-0.36,-4.2,walk1+walk2,57.0,False,0.66,0.114
+w1_yellow_ball,not_found,0,False,0,0,0,,,,,,,
+w2_desk_cabinet,present,1,False,0,1,1,1.38,4.0,walk2,1.0,False,0.15,0.606
+w2_foam_mats,present,1,False,0,3,1,2.93,-2.54,walk2,3.0,False,0.6,1.0
+w2_foam_mats_red_floor,present,1,False,0,7,1,2.96,-2.11,walk2,7.0,False,0.53,0.218
+w2_green_chair,present,1,False,0,8,1,-0.02,2.37,walk2,8.0,False,0.18,1.0
+w2_w_crate,present,1,False,0,10,1,-1.0,3.24,walk2,10.0,False,0.1,0.721

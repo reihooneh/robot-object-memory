@@ -1,0 +1,5 @@
+{
+ "walk1_vs_robot_odometry_rms_m": 0.451,
+ "walk1_path_m_camera": 30.1,
+ "walk1_path_m_odometry": 28.0
+}

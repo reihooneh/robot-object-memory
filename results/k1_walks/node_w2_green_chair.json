@@ -1,0 +1,50 @@
+{
+ "name": "w2_green_chair",
+ "status": "present",
+ "n_objects": 1,
+ "ambiguous": false,
+ "current": {
+  "id": 0,
+  "x": -0.016,
+  "y": 2.366,
+  "method": "depth",
+  "first_seen_t": 3651.61,
+  "last_seen_t": 3773.74,
+  "frames": 8,
+  "tracks": 2,
+  "best_inliers": 116,
+  "vacated_at_t": null,
+  "empty_views": 0,
+  "looks": 49,
+  "hit_rate": 0.176,
+  "p_miss": 1.0,
+  "size_m": 1.28,
+  "lookalike": false,
+  "appeared_at_t": null,
+  "empty_looks_before": 15,
+  "geometry_after": "unknown"
+ },
+ "placements": [
+  {
+   "id": 0,
+   "x": -0.016,
+   "y": 2.366,
+   "method": "depth",
+   "first_seen_t": 3651.61,
+   "last_seen_t": 3773.74,
+   "frames": 8,
+   "tracks": 2,
+   "best_inliers": 116,
+   "vacated_at_t": null,
+   "empty_views": 0,
+   "looks": 49,
+   "hit_rate": 0.176,
+   "p_miss": 1.0,
+   "size_m": 1.28,
+   "lookalike": false,
+   "appeared_at_t": null,
+   "empty_looks_before": 15,
+   "geometry_after": "unknown"
+  }
+ ]
+}

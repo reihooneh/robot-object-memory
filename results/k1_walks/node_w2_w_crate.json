@@ -1,0 +1,50 @@
+{
+ "name": "w2_w_crate",
+ "status": "present",
+ "n_objects": 1,
+ "ambiguous": false,
+ "current": {
+  "id": 0,
+  "x": -0.999,
+  "y": 3.237,
+  "method": "depth",
+  "first_seen_t": 3654.44,
+  "last_seen_t": 3771.67,
+  "frames": 10,
+  "tracks": 3,
+  "best_inliers": 40,
+  "vacated_at_t": null,
+  "empty_views": 3,
+  "looks": 85,
+  "hit_rate": 0.103,
+  "p_miss": 0.721,
+  "size_m": 0.49,
+  "lookalike": false,
+  "appeared_at_t": null,
+  "empty_looks_before": 42,
+  "geometry_after": "surface"
+ },
+ "placements": [
+  {
+   "id": 0,
+   "x": -0.999,
+   "y": 3.237,
+   "method": "depth",
+   "first_seen_t": 3654.44,
+   "last_seen_t": 3771.67,
+   "frames": 10,
+   "tracks": 3,
+   "best_inliers": 40,
+   "vacated_at_t": null,
+   "empty_views": 3,
+   "looks": 85,
+   "hit_rate": 0.103,
+   "p_miss": 0.721,
+   "size_m": 0.49,
+   "lookalike": false,
+   "appeared_at_t": null,
+   "empty_looks_before": 42,
+   "geometry_after": "surface"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "w1_wall_clock_pipes",
+ "status": "uncertain",
+ "n_objects": 1,
+ "ambiguous": false,
+ "current": null,
+ "placements": [
+  {
+   "id": 0,
+   "x": -3.958,
+   "y": 0.217,
+   "method": "depth",
+   "first_seen_t": 30.8,
+   "last_seen_t": 3726.74,
+   "frames": 17,
+   "tracks": 4,
+   "best_inliers": 50,
+   "vacated_at_t": 3728.81,
+   "empty_views": 15,
+   "looks": 61,
+   "hit_rate": 0.365,
+   "p_miss": 0.0416,
+   "size_m": 1.15,
+   "lookalike": false,
+   "appeared_at_t": null,
+   "empty_looks_before": 2,
+   "geometry_after": "surface"
+  }
+ ]
+}

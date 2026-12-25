@@ -1,0 +1,898 @@
+{
+ "directed": false,
+ "nodes": [
+  {
+   "id": "place:0",
+   "layer": "place",
+   "x": 0.0,
+   "y": 0.0,
+   "first_t": 0.0,
+   "last_t": 3806.041,
+   "visits": 7
+  },
+  {
+   "id": "place:1",
+   "layer": "place",
+   "x": 1.002,
+   "y": -0.158,
+   "first_t": 15.0,
+   "last_t": 3810.508,
+   "visits": 6
+  },
+  {
+   "id": "place:2",
+   "layer": "place",
+   "x": 0.925,
+   "y": -1.269,
+   "first_t": 23.1,
+   "last_t": 3718.174,
+   "visits": 2
+  },
+  {
+   "id": "place:3",
+   "layer": "place",
+   "x": 0.533,
+   "y": -2.479,
+   "first_t": 25.934,
+   "last_t": 3761.074,
+   "visits": 4
+  },
+  {
+   "id": "place:4",
+   "layer": "place",
+   "x": -0.631,
+   "y": -1.888,
+   "first_t": 30.0,
+   "last_t": 3691.64,
+   "visits": 3
+  },
+  {
+   "id": "place:5",
+   "layer": "place",
+   "x": -1.45,
+   "y": -0.794,
+   "first_t": 31.2,
+   "last_t": 3739.407,
+   "visits": 4
+  },
+  {
+   "id": "place:6",
+   "layer": "place",
+   "x": -1.117,
+   "y": 0.261,
+   "first_t": 36.467,
+   "last_t": 3730.407,
+   "visits": 3
+  },
+  {
+   "id": "place:7",
+   "layer": "place",
+   "x": 0.236,
+   "y": 0.815,
+   "first_t": 37.667,
+   "last_t": 3801.108,
+   "visits": 5
+  },
+  {
+   "id": "place:8",
+   "layer": "place",
+   "x": 1.853,
+   "y": -0.729,
+   "first_t": 39.7,
+   "last_t": 3816.241,
+   "visits": 4
+  },
+  {
+   "id": "place:9",
+   "layer": "place",
+   "x": 1.325,
+   "y": -2.008,
+   "first_t": 40.9,
+   "last_t": 3757.408,
+   "visits": 4
+  },
+  {
+   "id": "place:10",
+   "layer": "place",
+   "x": -2.419,
+   "y": -0.166,
+   "first_t": 50.2,
+   "last_t": 3732.074,
+   "visits": 3
+  },
+  {
+   "id": "place:11",
+   "layer": "place",
+   "x": 1.19,
+   "y": -3.029,
+   "first_t": 66.4,
+   "last_t": 3709.174,
+   "visits": 2
+  },
+  {
+   "id": "place:12",
+   "layer": "place",
+   "x": -0.363,
+   "y": 1.683,
+   "first_t": 3656.073,
+   "last_t": 3659.773,
+   "visits": 1
+  },
+  {
+   "id": "place:13",
+   "layer": "place",
+   "x": -1.421,
+   "y": 1.809,
+   "first_t": 3660.173,
+   "last_t": 3663.873,
+   "visits": 1
+  },
+  {
+   "id": "place:14",
+   "layer": "place",
+   "x": -2.117,
+   "y": 1.037,
+   "first_t": 3664.273,
+   "last_t": 3666.307,
+   "visits": 1
+  },
+  {
+   "id": "place:15",
+   "layer": "place",
+   "x": -2.865,
+   "y": -1.127,
+   "first_t": 3672.84,
+   "last_t": 3679.373,
+   "visits": 1
+  },
+  {
+   "id": "place:16",
+   "layer": "place",
+   "x": -0.714,
+   "y": -2.974,
+   "first_t": 3692.04,
+   "last_t": 3695.707,
+   "visits": 1
+  },
+  {
+   "id": "place:17",
+   "layer": "place",
+   "x": 0.099,
+   "y": -3.665,
+   "first_t": 3696.107,
+   "last_t": 3700.207,
+   "visits": 1
+  },
+  {
+   "id": "place:18",
+   "layer": "place",
+   "x": 1.021,
+   "y": -4.064,
+   "first_t": 3700.607,
+   "last_t": 3703.874,
+   "visits": 1
+  },
+  {
+   "id": "place:19",
+   "layer": "place",
+   "x": -0.11,
+   "y": -1.103,
+   "first_t": 3718.574,
+   "last_t": 3767.208,
+   "visits": 3
+  },
+  {
+   "id": "place:20",
+   "layer": "place",
+   "x": 0.661,
+   "y": 1.737,
+   "first_t": 3779.441,
+   "last_t": 3797.841,
+   "visits": 2
+  },
+  {
+   "id": "place:21",
+   "layer": "place",
+   "x": 1.263,
+   "y": 2.58,
+   "first_t": 3784.341,
+   "last_t": 3792.941,
+   "visits": 1
+  },
+  {
+   "id": "place:22",
+   "layer": "place",
+   "x": 2.854,
+   "y": -0.883,
+   "first_t": 3816.641,
+   "last_t": 3821.941,
+   "visits": 1
+  },
+  {
+   "id": "object:w1_green_chair",
+   "layer": "object",
+   "name": "w1_green_chair",
+   "status": "not_found",
+   "n_objects": 0,
+   "ambiguous": false,
+   "current": null,
+   "placements": []
+  },
+  {
+   "id": "object:w1_orange_cabinet",
+   "layer": "object",
+   "name": "w1_orange_cabinet",
+   "status": "not_found",
+   "n_objects": 0,
+   "ambiguous": false,
+   "current": null,
+   "placements": []
+  },
+  {
+   "id": "object:w1_tv_screen",
+   "layer": "object",
+   "name": "w1_tv_screen",
+   "status": "removed",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": null,
+   "placements": [
+    {
+     "id": 0,
+     "x": -3.012,
+     "y": 3.343,
+     "method": "depth",
+     "first_seen_t": 32.4,
+     "last_seen_t": 46.57,
+     "frames": 12,
+     "tracks": 2,
+     "best_inliers": 60,
+     "vacated_at_t": 50.6,
+     "empty_views": 38,
+     "looks": 18,
+     "hit_rate": 0.65,
+     "p_miss": 3.38e-06,
+     "size_m": 2.71,
+     "lookalike": false,
+     "appeared_at_t": null,
+     "empty_looks_before": 0,
+     "geometry_after": "free"
+    }
+   ]
+  },
+  {
+   "id": "object:w1_w_crate",
+   "layer": "object",
+   "name": "w1_w_crate",
+   "status": "not_found",
+   "n_objects": 0,
+   "ambiguous": false,
+   "current": null,
+   "placements": []
+  },
+  {
+   "id": "object:w1_wall_clock_pipes",
+   "layer": "object",
+   "name": "w1_wall_clock_pipes",
+   "status": "uncertain",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": null,
+   "placements": [
+    {
+     "id": 0,
+     "x": -3.958,
+     "y": 0.217,
+     "method": "depth",
+     "first_seen_t": 30.8,
+     "last_seen_t": 3726.74,
+     "frames": 17,
+     "tracks": 4,
+     "best_inliers": 50,
+     "vacated_at_t": 3728.81,
+     "empty_views": 15,
+     "looks": 61,
+     "hit_rate": 0.365,
+     "p_miss": 0.0416,
+     "size_m": 1.15,
+     "lookalike": false,
+     "appeared_at_t": null,
+     "empty_looks_before": 2,
+     "geometry_after": "surface"
+    }
+   ]
+  },
+  {
+   "id": "object:w1_wall_posters",
+   "layer": "object",
+   "name": "w1_wall_posters",
+   "status": "present",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": {
+    "id": 0,
+    "x": -0.365,
+    "y": -4.201,
+    "method": "depth",
+    "first_seen_t": 19.87,
+    "last_seen_t": 3820.31,
+    "frames": 57,
+    "tracks": 6,
+    "best_inliers": 32,
+    "vacated_at_t": null,
+    "empty_views": 2,
+    "looks": 81,
+    "hit_rate": 0.663,
+    "p_miss": 0.114,
+    "size_m": 1.21,
+    "lookalike": false,
+    "appeared_at_t": null,
+    "empty_looks_before": 0,
+    "geometry_after": "surface"
+   },
+   "placements": [
+    {
+     "id": 0,
+     "x": -0.365,
+     "y": -4.201,
+     "method": "depth",
+     "first_seen_t": 19.87,
+     "last_seen_t": 3820.31,
+     "frames": 57,
+     "tracks": 6,
+     "best_inliers": 32,
+     "vacated_at_t": null,
+     "empty_views": 2,
+     "looks": 81,
+     "hit_rate": 0.663,
+     "p_miss": 0.114,
+     "size_m": 1.21,
+     "lookalike": false,
+     "appeared_at_t": null,
+     "empty_looks_before": 0,
+     "geometry_after": "surface"
+    }
+   ]
+  },
+  {
+   "id": "object:w1_yellow_ball",
+   "layer": "object",
+   "name": "w1_yellow_ball",
+   "status": "not_found",
+   "n_objects": 0,
+   "ambiguous": false,
+   "current": null,
+   "placements": []
+  },
+  {
+   "id": "object:w2_desk_cabinet",
+   "layer": "object",
+   "name": "w2_desk_cabinet",
+   "status": "present",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": {
+    "id": 0,
+    "x": 1.383,
+    "y": 3.998,
+    "method": "depth",
+    "first_seen_t": 3783.11,
+    "last_seen_t": 3783.11,
+    "frames": 1,
+    "tracks": 1,
+    "best_inliers": 30,
+    "vacated_at_t": null,
+    "empty_views": 10,
+    "looks": 11,
+    "hit_rate": 0.154,
+    "p_miss": 0.606,
+    "size_m": 0.77,
+    "lookalike": false,
+    "appeared_at_t": null,
+    "empty_looks_before": 6,
+    "geometry_after": "surface"
+   },
+   "placements": [
+    {
+     "id": 0,
+     "x": 1.383,
+     "y": 3.998,
+     "method": "depth",
+     "first_seen_t": 3783.11,
+     "last_seen_t": 3783.11,
+     "frames": 1,
+     "tracks": 1,
+     "best_inliers": 30,
+     "vacated_at_t": null,
+     "empty_views": 10,
+     "looks": 11,
+     "hit_rate": 0.154,
+     "p_miss": 0.606,
+     "size_m": 0.77,
+     "lookalike": false,
+     "appeared_at_t": null,
+     "empty_looks_before": 6,
+     "geometry_after": "surface"
+    }
+   ]
+  },
+  {
+   "id": "object:w2_foam_mats",
+   "layer": "object",
+   "name": "w2_foam_mats",
+   "status": "present",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": {
+    "id": 0,
+    "x": 2.928,
+    "y": -2.535,
+    "method": "depth",
+    "first_seen_t": 3705.11,
+    "last_seen_t": 3705.91,
+    "frames": 3,
+    "tracks": 1,
+    "best_inliers": 41,
+    "vacated_at_t": null,
+    "empty_views": 0,
+    "looks": 3,
+    "hit_rate": 0.6,
+    "p_miss": 1.0,
+    "size_m": 0.54,
+    "lookalike": false,
+    "appeared_at_t": null,
+    "empty_looks_before": 0,
+    "geometry_after": "unknown"
+   },
+   "placements": [
+    {
+     "id": 0,
+     "x": 2.928,
+     "y": -2.535,
+     "method": "depth",
+     "first_seen_t": 3705.11,
+     "last_seen_t": 3705.91,
+     "frames": 3,
+     "tracks": 1,
+     "best_inliers": 41,
+     "vacated_at_t": null,
+     "empty_views": 0,
+     "looks": 3,
+     "hit_rate": 0.6,
+     "p_miss": 1.0,
+     "size_m": 0.54,
+     "lookalike": false,
+     "appeared_at_t": null,
+     "empty_looks_before": 0,
+     "geometry_after": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "object:w2_foam_mats_red_floor",
+   "layer": "object",
+   "name": "w2_foam_mats_red_floor",
+   "status": "present",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": {
+    "id": 0,
+    "x": 2.962,
+    "y": -2.111,
+    "method": "depth",
+    "first_seen_t": 3818.68,
+    "last_seen_t": 3821.11,
+    "frames": 7,
+    "tracks": 1,
+    "best_inliers": 88,
+    "vacated_at_t": null,
+    "empty_views": 2,
+    "looks": 13,
+    "hit_rate": 0.533,
+    "p_miss": 0.218,
+    "size_m": 0.47,
+    "lookalike": false,
+    "appeared_at_t": null,
+    "empty_looks_before": 2,
+    "geometry_after": "free"
+   },
+   "placements": [
+    {
+     "id": 0,
+     "x": 2.962,
+     "y": -2.111,
+     "method": "depth",
+     "first_seen_t": 3818.68,
+     "last_seen_t": 3821.11,
+     "frames": 7,
+     "tracks": 1,
+     "best_inliers": 88,
+     "vacated_at_t": null,
+     "empty_views": 2,
+     "looks": 13,
+     "hit_rate": 0.533,
+     "p_miss": 0.218,
+     "size_m": 0.47,
+     "lookalike": false,
+     "appeared_at_t": null,
+     "empty_looks_before": 2,
+     "geometry_after": "free"
+    }
+   ]
+  },
+  {
+   "id": "object:w2_green_chair",
+   "layer": "object",
+   "name": "w2_green_chair",
+   "status": "present",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": {
+    "id": 0,
+    "x": -0.016,
+    "y": 2.366,
+    "method": "depth",
+    "first_seen_t": 3651.61,
+    "last_seen_t": 3773.74,
+    "frames": 8,
+    "tracks": 2,
+    "best_inliers": 116,
+    "vacated_at_t": null,
+    "empty_views": 0,
+    "looks": 49,
+    "hit_rate": 0.176,
+    "p_miss": 1.0,
+    "size_m": 1.28,
+    "lookalike": false,
+    "appeared_at_t": null,
+    "empty_looks_before": 15,
+    "geometry_after": "unknown"
+   },
+   "placements": [
+    {
+     "id": 0,
+     "x": -0.016,
+     "y": 2.366,
+     "method": "depth",
+     "first_seen_t": 3651.61,
+     "last_seen_t": 3773.74,
+     "frames": 8,
+     "tracks": 2,
+     "best_inliers": 116,
+     "vacated_at_t": null,
+     "empty_views": 0,
+     "looks": 49,
+     "hit_rate": 0.176,
+     "p_miss": 1.0,
+     "size_m": 1.28,
+     "lookalike": false,
+     "appeared_at_t": null,
+     "empty_looks_before": 15,
+     "geometry_after": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "object:w2_w_crate",
+   "layer": "object",
+   "name": "w2_w_crate",
+   "status": "present",
+   "n_objects": 1,
+   "ambiguous": false,
+   "current": {
+    "id": 0,
+    "x": -0.999,
+    "y": 3.237,
+    "method": "depth",
+    "first_seen_t": 3654.44,
+    "last_seen_t": 3771.67,
+    "frames": 10,
+    "tracks": 3,
+    "best_inliers": 40,
+    "vacated_at_t": null,
+    "empty_views": 3,
+    "looks": 85,
+    "hit_rate": 0.103,
+    "p_miss": 0.721,
+    "size_m": 0.49,
+    "lookalike": false,
+    "appeared_at_t": null,
+    "empty_looks_before": 42,
+    "geometry_after": "surface"
+   },
+   "placements": [
+    {
+     "id": 0,
+     "x": -0.999,
+     "y": 3.237,
+     "method": "depth",
+     "first_seen_t": 3654.44,
+     "last_seen_t": 3771.67,
+     "frames": 10,
+     "tracks": 3,
+     "best_inliers": 40,
+     "vacated_at_t": null,
+     "empty_views": 3,
+     "looks": 85,
+     "hit_rate": 0.103,
+     "p_miss": 0.721,
+     "size_m": 0.49,
+     "lookalike": false,
+     "appeared_at_t": null,
+     "empty_looks_before": 42,
+     "geometry_after": "surface"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "source": "place:0",
+   "target": "place:1",
+   "relation": "connects",
+   "distance_m": 1.015
+  },
+  {
+   "source": "place:1",
+   "target": "place:2",
+   "relation": "connects",
+   "distance_m": 1.113
+  },
+  {
+   "source": "place:2",
+   "target": "place:3",
+   "relation": "connects",
+   "distance_m": 1.272
+  },
+  {
+   "source": "place:3",
+   "target": "place:4",
+   "relation": "connects",
+   "distance_m": 1.306
+  },
+  {
+   "source": "place:4",
+   "target": "place:5",
+   "relation": "connects",
+   "distance_m": 1.366
+  },
+  {
+   "source": "place:5",
+   "target": "place:6",
+   "relation": "connects",
+   "distance_m": 1.106
+  },
+  {
+   "source": "place:6",
+   "target": "place:7",
+   "relation": "connects",
+   "distance_m": 1.462
+  },
+  {
+   "source": "place:1",
+   "target": "place:7",
+   "relation": "connects",
+   "distance_m": 1.239
+  },
+  {
+   "source": "place:1",
+   "target": "place:8",
+   "relation": "connects",
+   "distance_m": 1.025
+  },
+  {
+   "source": "place:8",
+   "target": "place:9",
+   "relation": "connects",
+   "distance_m": 1.383
+  },
+  {
+   "source": "place:3",
+   "target": "place:9",
+   "relation": "connects",
+   "distance_m": 0.921
+  },
+  {
+   "source": "place:5",
+   "target": "place:10",
+   "relation": "connects",
+   "distance_m": 1.155
+  },
+  {
+   "source": "place:6",
+   "target": "place:10",
+   "relation": "connects",
+   "distance_m": 1.371
+  },
+  {
+   "source": "place:0",
+   "target": "place:6",
+   "relation": "connects",
+   "distance_m": 1.147
+  },
+  {
+   "source": "place:0",
+   "target": "place:7",
+   "relation": "connects",
+   "distance_m": 0.848
+  },
+  {
+   "source": "place:9",
+   "target": "place:11",
+   "relation": "connects",
+   "distance_m": 1.03
+  },
+  {
+   "source": "place:3",
+   "target": "place:11",
+   "relation": "connects",
+   "distance_m": 0.856
+  },
+  {
+   "source": "place:1",
+   "target": "place:3",
+   "relation": "connects",
+   "distance_m": 2.368
+  },
+  {
+   "source": "place:7",
+   "target": "place:12",
+   "relation": "connects",
+   "distance_m": 1.054
+  },
+  {
+   "source": "place:12",
+   "target": "place:13",
+   "relation": "connects",
+   "distance_m": 1.065
+  },
+  {
+   "source": "place:13",
+   "target": "place:14",
+   "relation": "connects",
+   "distance_m": 1.04
+  },
+  {
+   "source": "place:10",
+   "target": "place:14",
+   "relation": "connects",
+   "distance_m": 1.241
+  },
+  {
+   "source": "place:10",
+   "target": "place:15",
+   "relation": "connects",
+   "distance_m": 1.059
+  },
+  {
+   "source": "place:5",
+   "target": "place:15",
+   "relation": "connects",
+   "distance_m": 1.454
+  },
+  {
+   "source": "place:4",
+   "target": "place:16",
+   "relation": "connects",
+   "distance_m": 1.089
+  },
+  {
+   "source": "place:16",
+   "target": "place:17",
+   "relation": "connects",
+   "distance_m": 1.067
+  },
+  {
+   "source": "place:17",
+   "target": "place:18",
+   "relation": "connects",
+   "distance_m": 1.005
+  },
+  {
+   "source": "place:11",
+   "target": "place:18",
+   "relation": "connects",
+   "distance_m": 1.049
+  },
+  {
+   "source": "place:2",
+   "target": "place:9",
+   "relation": "connects",
+   "distance_m": 0.841
+  },
+  {
+   "source": "place:2",
+   "target": "place:19",
+   "relation": "connects",
+   "distance_m": 1.048
+  },
+  {
+   "source": "place:0",
+   "target": "place:19",
+   "relation": "connects",
+   "distance_m": 1.109
+  },
+  {
+   "source": "place:5",
+   "target": "place:19",
+   "relation": "connects",
+   "distance_m": 1.375
+  },
+  {
+   "source": "place:3",
+   "target": "place:19",
+   "relation": "connects",
+   "distance_m": 1.519
+  },
+  {
+   "source": "place:7",
+   "target": "place:20",
+   "relation": "connects",
+   "distance_m": 1.016
+  },
+  {
+   "source": "place:20",
+   "target": "place:21",
+   "relation": "connects",
+   "distance_m": 1.036
+  },
+  {
+   "source": "place:8",
+   "target": "place:22",
+   "relation": "connects",
+   "distance_m": 1.012
+  },
+  {
+   "source": "object:w1_tv_screen",
+   "target": "place:5",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:w1_wall_clock_pipes",
+   "target": "place:5",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:w1_wall_posters",
+   "target": "place:9",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:w2_desk_cabinet",
+   "target": "place:20",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:w2_foam_mats",
+   "target": "place:11",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:w2_foam_mats_red_floor",
+   "target": "place:22",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:w2_green_chair",
+   "target": "place:7",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:w2_w_crate",
+   "target": "place:12",
+   "relation": "seen_from"
+  },
+  {
+   "source": "object:w2_foam_mats_red_floor",
+   "target": "object:w2_foam_mats",
+   "relation": "near",
+   "distance_m": 0.426
+  },
+  {
+   "source": "object:w2_w_crate",
+   "target": "object:w2_green_chair",
+   "relation": "near",
+   "distance_m": 1.313
+  }
+ ]
+}
