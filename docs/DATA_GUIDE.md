@@ -19,43 +19,34 @@ data/lab/
 
 ## 0. The K1 recordings on Hugging Face (walk 1 / walk 2)
 
-The team's recordings are on the Hugging Face organisation
-[Western-Sydney-University](https://huggingface.co/Western-Sydney-University). The ones
-with people in them are private: you need a Hugging Face account that has been added to
-the organisation. Then:
+The team's recordings are the private dataset `Western-Sydney-University/BoosterK1` (team
+members only: people are recognisable in the pictures, so never publish frames that show
+people). Two walks, ROS 2 bags (sqlite3): colour and depth at 20 per second, camera calibration,
+IMU, joints, odometry. Walk 2's odometry position is frozen. Results: [RESULTS_K1.md](RESULTS_K1.md).
 
 ```bash
-pip install -e ".[all]" huggingface_hub pyarrow
-huggingface-cli login                                   # paste a read token from your Hugging Face settings
-huggingface-cli download Western-Sydney-University/<dataset> --repo-type dataset --local-dir data/k1_raw   # newer versions: hf download ...
+pip install -U huggingface_hub rosbags opencv-python-headless
+hf auth login
+hf download Western-Sydney-University/BoosterK1 --repo-type dataset --local-dir k1-walks
 
-objmem ingest-lerobot data/k1_raw --describe             # cameras, state vectors (IMU, odometry), episodes
-objmem ingest-lerobot data/k1_raw data/walk1 --episode 0 --fps 4 --hfov <camera hfov>
-objmem ingest-lerobot data/k1_raw data/walk2 --episode 1 --fps 4 --hfov <camera hfov>
-objmem merge-walks data/lab_walks data/walk1 data/walk2  # one time line, one map frame
-objmem build data/lab_walks banks/lab_walks --extractor dinov2 --mode both
-objmem object-map banks/lab_walks --object toolbox=photos/toolbox.jpg --object chair=photos/chair.jpg \
-       --route-from 0,0 --out results/lab_walks/scene_graph.json
+python scripts/extract_k1_bag.py k1-walks/bags/walk1 data/k1/walk1 --fps 10
+python scripts/extract_k1_bag.py k1-walks/bags/walk2 data/k1/walk2 --fps 10      # or in slices: --slice 1/2, 2/2, then --merge 2
+# photos of the objects to look for, one object per file, in data/k1/queries/<name>.jpg
+python scripts/run_k1_walks.py data/k1 --queries data/k1/queries
 ```
 
-* **Layout.** The importer reads the LeRobot dataset layout (v3.0 shared files, or v2.x
-  one file per episode): Parquet tables plus one MP4 per camera, or images stored in the
-  table. It picks the colour camera and a depth stream by name; `--camera`,
-  `--depth-camera`, `--yaw`, `--x`, `--y` name them explicitly if the guess is wrong
-  (`--describe` lists the choices).
-* **Poses.** If the state vector has a yaw (or an orientation quaternion) and x / y
-  odometry, `poses_robot.csv` is written from them. Use it: heading from the IMU is much
-  better than heading from the video (see RESULTS_OBJECT_MAP.md).
-* **Two walks, two odometry frames.** Each walk's odometry starts at its own origin.
-  `merge-walks` finds places both walks saw (global descriptor + RootSIFT verification),
-  estimates walk 2's shift and rotation, and moves it into walk 1's frame. On a test
-  with a 25° / 1.1 m offset it recovered the poses to 8 cm on average (28 cm worst).
-  Use `--align none` if both walks started from the same marked spot, or give
-  `--align "x,y,yaw_deg"` by hand.
-* **Depth.** Depth images are read with `depth_scale` metres per unit (default 0.001 =
-  millimetres). Check the K1 SDK value and pass `--depth-scale` if it differs.
-* The importer was tested on mock recordings in this layout (tests/test_objectmap.py);
-  the K1 field names will be checked as soon as the data is accessible.
+* **No ROS needed.** The extractor reads the bag's sqlite database directly and decodes the
+  standard message types with `rosbags`. Booster's own types (`/low_state`, `/odometer_state`, ...)
+  are listed in `topics.json` but skipped.
+* **Timestamps:** each picture's own header time is used (pictures are 130–145 ms old when
+  recorded). Depth is paired with colour by timestamp (all pairs within 30 ms).
+* **Poses:** heading = IMU yaw + the head's yaw joint; distance from RGB-D odometry. Walk 2 is
+  then placed in walk 1's frame from places both walks saw (`relocalise_walk`).
+* **Queries:** the wide 106° camera makes objects small; crop queries of 100 px or less rarely
+  verify. Use close-up photos (a phone, or the robot standing close).
+
+For other robots: `objmem ingest-lerobot` reads the LeRobot layout (Parquet + MP4) used by many
+robot datasets on Hugging Face, and `objmem merge-walks` joins walks from the robot's odometry.
 
 ## 1. Recording a walk
 

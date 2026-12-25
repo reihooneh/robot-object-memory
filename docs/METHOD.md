@@ -315,3 +315,42 @@ place reuses it, so later laps close the loop. Edges join places visited one aft
 another. Each object links to the place it was best seen from and to objects within
 1.5 m. `route_to` runs Dijkstra over the place graph and returns the path, the place to
 stand at, and the direction to look. The graph is saved as node-link JSON.
+
+
+## 12. Camera path from colour + depth (RGB-D odometry)
+
+Code: `rgbd_odometry.py`. For a robot without usable odometry (walk 2 of the K1 walks).
+SIFT keypoints (CLAHE first) in a keyframe are lifted to 3D with depth; matched in the current
+picture (ratio 0.8); the camera motion is solved with PnP + RANSAC (2 px), refined with
+Levenberg-Marquardt on the inliers. A new keyframe starts after 0.25 m or 10° of motion, or when
+fewer than 80 points match; if the keyframe fails, the previous picture is tried; if both fail,
+the last motion is repeated and the frame is flagged. The floor is found in the depth images
+(RANSAC plane, 2 cm), giving "up"; the path and the viewing direction are projected onto it
+(x, y, heading, pitch).
+
+With a heading from the robot's own sensors (IMU yaw + head yaw), the path is re-integrated:
+each step's floor displacement is measured in the previous camera's own floor frame (forward,
+left) and turned by the sensor heading. One bad step can then shorten or lengthen the path a
+little, but no longer bend everything after it. On a rendered 88 m two-lap walk: camera only,
+errors of metres; camera + simulated IMU (1° per minute drift), 0.13–0.19 m mean.
+
+## 13. Joining two walks
+
+`relocalise_walk`: for every 4th frame of walk B, the most similar frames of walk A (global
+descriptor) are tried; A's depth + PnP gives B's camera pose in A's camera exactly, and with A's
+floor pose that gives B's floor pose in A's map. Each confirmed pair yields one estimate of the
+rigid transform (x, y, yaw); the answer is the consensus of the pairs that agree within 0.3 m
+and 5°, averaged by inlier count. A rendered walk with a 1.1 m / 25° offset is recovered to
+under 1 cm / 0.1°; the K1 walks join with 61 of 63 pairs agreeing to 0.14 m / 1.2°.
+
+## 14. Two checks for real recordings
+
+* **Depth confirms removal** (`depth_confirms_removal`). In the empty looks after the last
+  sighting, depth at the placement's pixel is compared with the placement's distance. If it
+  mostly sees more than 0.3 m beyond, the spot is free and "removed" stands. If a surface is
+  still there, the verdict becomes "uncertain": a recognition failure, or a flat object
+  replaced. Flat objects on walls can never be confirmed this way, and reflective screens fool
+  it (their depth reads the reflection).
+* **Appeared** (`check_appeared`). The miss test run backwards from the first sighting: if
+  earlier looks from similar viewpoints found nothing, and missing it on all of them would be
+  unlikely, the object is new.

@@ -30,19 +30,14 @@ python scripts/run_benchmark.py --extractor dinov2:model_name=facebook/dinov2-ba
 
 ## Week 3: baseline on the real recording
 
-The team's K1 recordings (walk 1 and walk 2, with objects moved in between) come first:
+The team's K1 recordings (walk 1 and walk 2, with objects moved in between) have been run
+([RESULTS_K1.md](RESULTS_K1.md)). Next on them:
 
-```bash
-objmem ingest-lerobot data/k1_raw data/walk1 --episode 0 --fps 4 --hfov <hfov>
-objmem ingest-lerobot data/k1_raw data/walk2 --episode 1 --fps 4 --hfov <hfov>
-objmem merge-walks data/lab_walks data/walk1 data/walk2
-objmem build data/lab_walks banks/lab_walks --extractor dinov2 --mode both
-objmem object-map banks/lab_walks --object <name>=<photo> ... --out results/lab_walks/scene_graph.json
-```
-
-**To show:** for each object that was moved, the object node (moved / present, and
-where), and whether frame-by-frame labelling would have duplicated it. Ask which objects
-were moved, and photograph them, to get ground truth.
+* **Ground truth:** ask which objects were moved and where to; photograph each one close up
+  (queries cut from the robot's own frames are too small to verify).
+* Re-run `scripts/run_k1_walks.py` with the photos, and score the verdicts against the truth.
+* Reflective surfaces (the TV): flag objects whose appearance changes quickly with viewpoint
+  before trusting a "removed" verdict.
 
 For a phone recording of your own:
 
